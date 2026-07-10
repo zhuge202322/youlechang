@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Catalog | PlayTrade Global</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-surface-variant": "#434655",
+                    "outline-variant": "#c3c6d7",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd761a",
+                    "safety-red": "#EF4444",
+                    "surface-ice": "#F8FAFC",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffe083",
+                    "on-tertiary-fixed": "#231b00",
+                    "tertiary": "#735c00",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#341100",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-tint": "#0053db",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary": "#ffffff",
+                    "play-blue-dark": "#1E40AF",
+                    "success-green": "#22C55E",
+                    "on-background": "#0b1c30",
+                    "tertiary-fixed-dim": "#eec200",
+                    "on-tertiary-container": "#4e3d00",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed-dim": "#ffb690",
+                    "primary": "#004ac6",
+                    "secondary-fixed": "#ffdbca",
+                    "on-secondary-container": "#5c2400",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-primary-container": "#eeefff",
+                    "outline": "#737686",
+                    "on-surface": "#0b1c30",
+                    "inverse-primary": "#b4c5ff",
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#cea700",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary": "#9d4300",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed": "#dbe1ff",
+                    "primary-container": "#2563eb",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#783200",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap-lg": "120px",
+                    "base": "8px",
+                    "section-gap-sm": "64px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .product-card-hover:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .product-card-hover img {
+            transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        .product-card-hover:hover img {
+            transform: scale(1.08);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d3e4fe;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004ac6;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">PlayTrade Global</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary py-1" href="#">Products</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300" href="#">Projects</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300" href="#">About</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300" href="#">Contact Us</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md transition-all active:scale-95">Inquiry</button>
+</nav>
+</header>
+<main class="pt-24 pb-section-gap-lg">
+<!-- Header & Filter Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12">
+<div class="mb-8">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-4">Indoor Playground Catalog</h1>
+<p class="text-on-surface-variant max-w-2xl font-body-lg">Explore our curated range of professional-grade indoor play equipment. Certified safety, bespoke designs, and global shipping for commercial venues.</p>
+</div>
+<!-- Filter Bento Bar -->
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col md:flex-row gap-gutter shadow-sm border border-surface-variant/50">
+<!-- Search -->
+<div class="flex-1 relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary text-body-md transition-all placeholder:text-outline" placeholder="Search systems or product codes..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-4 items-center">
+<select class="bg-surface-container-lowest border-none rounded-xl py-3 px-4 text-label-md text-on-surface-variant focus:ring-2 focus:ring-primary cursor-pointer min-w-[140px]">
+<option>Theme: All</option>
+<option>Cyberpunk</option>
+<option>Ocean World</option>
+<option>Forest Path</option>
+<option>Space Odyssey</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-xl py-3 px-4 text-label-md text-on-surface-variant focus:ring-2 focus:ring-primary cursor-pointer min-w-[140px]">
+<option>Age: All</option>
+<option>Toddler (1-3)</option>
+<option>Junior (4-12)</option>
+<option>Multi-level</option>
+</select>
+<select class="bg-surface-container-lowest border-none rounded-xl py-3 px-4 text-label-md text-on-surface-variant focus:ring-2 focus:ring-primary cursor-pointer min-w-[140px]">
+<option>Size: All</option>
+<option>Small (&lt;100sqm)</option>
+<option>Medium (100-500sqm)</option>
+<option>Large (&gt;500sqm)</option>
+</select>
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface p-3 rounded-xl transition-all">
+<span class="material-symbols-outlined block" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-12">
+<!-- Card 1 -->
+<div class="group product-card-hover bg-surface-container-lowest rounded-3xl overflow-hidden transition-all duration-500 border border-surface-variant/30">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A massive, high-end indoor playground installation with multiple levels, featuring vibrant orange and blue slides, intricate rope bridges, and clear bubble windows. The lighting is bright and professional, showcasing the clean, modern textures of the high-quality plastics and soft-play materials. The setting is a spacious, modern commercial facility with polished floors and a contemporary architectural ceiling, emphasizing a premium corporate B2B aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBufpYIfK3sg6R4ov0FWMuV9S1_U63k5qnACwpeJpFLZGP7MCjXpjanAUVIkxcL1Q2NpYgUfB5Q-9RCWmZPbsn9pV6Tm8wGvhJB0BgZuLMnEX_MF6qXEAbtMjazqtBTOIYbxx2Wus0uvCG4L61AjJhZZFA4dU8vBZ8R7p6BQJburZKI_V-aEkuMPe1w6J-EZz-Cwu73XOEWgL7mJJV9_mGh5_1soRuBr2g9FTOBvRlq13mUjsQR_nFhA"/>
+<div class="absolute top-4 left-4 bg-success-green text-white px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm">Safety Certified</span>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-wider uppercase">PT-ODYSSEY-01</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Interstellar Adventure Hub</h3>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Approx Size</span>
+<span class="font-label-md text-label-md text-primary">450 m²</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8 line-clamp-2">A flagship multi-level system designed for high-traffic family entertainment centers. Features automated ball pits and gravity slides.</p>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Inquire Now</button>
+<button class="p-4 rounded-xl border-2 border-surface-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined block" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group product-card-hover bg-surface-container-lowest rounded-3xl overflow-hidden transition-all duration-500 border border-surface-variant/30">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated indoor trampoline park design with a focus on geometric patterns and neon-accented safety padding. The image captures a wide-angle view of interconnected jumping zones, foam pits, and a dedicated dodgeball court. The color palette is a professional mix of slate grey, deep navy, and electric orange, set against a dark, industrial-style ceiling with high-end LED track lighting. The atmosphere is energetic yet strictly organized and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChSytHamgkUS2zOksPzTxsRZB5KyvRBZ6-Qb4AlX96HTtwcDxTqmOhlifZSCFmSKnA_qKUur3qqh5kPrdxRA8odfuztpziLtFGlKShxayFguMmb-dcyWJXQuKI7VcDmTGrBYFtVirHMWDyk2k92vQGZgc1_xHz2fC2L4LgTrlZQeQApP6DSW30VP2O6yakoEBJsyFwL9CSpHplIqVCP97WboY6_rhejF-eh1oBRIqAiwh2O4Smhr_5lw"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-white px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-[16px]" data-icon="new_releases" style="font-variation-settings: 'FILL' 1;">new_releases</span>
+<span class="font-label-sm text-label-sm">Trending</span>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-wider uppercase">PT-JUMP-XL</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Gravity Park Elite</h3>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Capacity</span>
+<span class="font-label-md text-label-md text-primary">80 Jumpers</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8 line-clamp-2">Premium trampoline integration with high-density foam pits and performance-grade mats. Ideal for standalone trampoline parks.</p>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Inquire Now</button>
+<button class="p-4 rounded-xl border-2 border-surface-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined block" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group product-card-hover bg-surface-container-lowest rounded-3xl overflow-hidden transition-all duration-500 border border-surface-variant/30">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist and organic-themed toddler soft play area featuring rounded wooden elements, muted pastel colors, and soft felt textures. The scene includes low-height climbing structures, sensory wall panels, and a pristine ball pit filled with translucent white spheres. The room is flooded with natural light from large windows, creating a serene, high-quality educational environment. The style is clean, modern, and focused on safety and aesthetic harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzlTXmeXvq96PIKM9kajTmSsr65_mh06UEAYlSTKIz4JihsRsgXgv4IdQlZaiG2Y_bbkO7IDZVlliFyPY3IPpLf2ahczsvBoZtm3xNDxn9DxX7Gt2Hle-KXGtvd9O5Q1i7InyRS7KZK6Wv9wEH5hXLUjqDAALekq8igEHQ7mQpwdO1nrvSPX1dUfVfHBuoc-7DIhA3LoxOVKa7djp_irYhCuHdPDEG9yLoL3RHFxMVSBNfJd8RykthIA"/>
+<div class="absolute top-4 left-4 bg-primary-container text-white px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-[16px]" data-icon="child_care" style="font-variation-settings: 'FILL' 1;">child_care</span>
+<span class="font-label-sm text-label-sm">Toddler Focus</span>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-wider uppercase">PT-SOFT-MINI</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Nursery Cloud Play</h3>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Safety Rating</span>
+<span class="font-label-md text-label-md text-primary">ASTM F1918</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8 line-clamp-2">Soft play components specifically engineered for early childhood development. Anti-bacterial surfaces and impact-absorbing flooring.</p>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Inquire Now</button>
+<button class="p-4 rounded-xl border-2 border-surface-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined block" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group product-card-hover bg-surface-container-lowest rounded-3xl overflow-hidden transition-all duration-500 border border-surface-variant/30">
+<div class="relative aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A futuristic ninja warrior course designed for older children and adults. The course features sleek black metallic trusses, glowing LED strips in cyan and magenta, and professional-grade hanging obstacles. High-impact blue crash mats cover the floor. The lighting is cinematic and moody, highlighting the sophisticated engineering and athletic appeal of the equipment. The overall look is high-tech, competitive, and premium commercial grade." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3ItUvngOf7iBopjVxQaNaxLFeFEoBEfhopaoYxap4pRbFhmqulAFMQ1pFgYuuD7BGQp4dCPT_eSxqImM9xYoMMEGu_61xzoUshldO9ooYhVXK09RAUhBIzZ9Ly8emuEwpFxZGqjTc97i0cq6otfHkVTQzrVHOGGmduDBTV7WIiPaPP_bn6mIc9Sw1IubwVolzHtosv1FCPr5VdUsIxaMN5itfimCeWECVb6clWBGkm1NcaTdjD7Qc1Q"/>
+<div class="absolute top-4 left-4 bg-on-tertiary-container text-white px-3 py-1 rounded-full flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-[16px]" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm">High Intensity</span>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-wider uppercase">PT-NINJA-PRO</span>
+<h3 class="font-headline-md text-headline-md text-on-background mt-1">Stealth Warrior Circuit</h3>
+</div>
+<div class="bg-surface-container-low px-4 py-2 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Frame Type</span>
+<span class="font-label-md text-label-md text-primary">Steel Truss</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-8 line-clamp-2">Competitive ninja course with modular obstacles. Fully customizable layouts to fit unique architectural challenges.</p>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-4 rounded-xl font-label-md hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95">Inquire Now</button>
+<button class="p-4 rounded-xl border-2 border-surface-variant text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined block" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-section-gap-sm flex flex-col items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary font-label-md shadow-md">1</button>
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label-md transition-all">2</button>
+<button class="w-10 h-10 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label-md transition-all">3</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<button class="flex items-center gap-3 text-primary font-label-md hover:gap-5 transition-all group">
+<span>Load More Products</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- SEO Content Section -->
+<section class="mt-section-gap-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter bg-on-background rounded-[40px] p-8 md:p-16 text-white overflow-hidden relative">
+<div class="lg:col-span-2 relative z-10">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-8 leading-tight">Leading Trends in Global Indoor Play Environments</h2>
+<div class="space-y-6 text-outline-variant font-body-lg">
+<p>Modern commercial play spaces are shifting from simple entertainment to holistic sensory experiences. Today's "Professional Playground" integrates advanced safety protocols with high-end architectural aesthetics that complement premium shopping malls and multi-use developments.</p>
+<p>At PlayTrade Global, we monitor the pulse of the industry, from the rise of "gamified" ninja courses to the growing demand for sustainable, eco-friendly soft play materials. Our equipment is not just built for fun; it's engineered for longevity, low maintenance, and maximum ROI for venue operators.</p>
+</div>
+<div class="flex flex-wrap gap-8 mt-12">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Eco-Materials</h4>
+<p class="text-xs text-outline-variant">Non-toxic &amp; Sustainable</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary-container">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-white">Digital Integration</h4>
+<p class="text-xs text-outline-variant">Interactive Play Systems</p>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden lg:flex items-center justify-center relative">
+<!-- Atmospheric Glow -->
+<div class="absolute w-64 h-64 bg-primary/30 blur-[100px] rounded-full"></div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-md p-8 rounded-3xl border border-white/10 relative z-10">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed mb-4 block" data-icon="architecture">architecture</span>
+<h4 class="font-headline-md text-headline-md mb-2">Custom Design?</h4>
+<p class="text-outline-variant font-body-md mb-6">Our engineers can translate your floor plan into a 3D reality in 48 hours.</p>
+<button class="w-full py-3 bg-white text-on-background rounded-xl font-label-md hover:bg-primary-fixed transition-colors">Start Project</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background dark:bg-surface-container-lowest w-full rounded-t-xl mt-section-gap-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap-sm max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-md text-headline-md font-extrabold text-white dark:text-on-background block mb-6">PlayTrade Global</span>
+<p class="text-outline-variant font-body-md mb-8">Redefining indoor play through professional engineering and creative design excellence.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-white hover:border-white transition-all" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="public">public</span></a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-white hover:border-white transition-all" href="#"><span class="material-symbols-outlined text-[20px]" data-icon="share">share</span></a>
+</div>
+</div>
+<div class="md:col-start-3">
+<h5 class="text-white font-label-md mb-6 uppercase tracking-widest">Resources</h5>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block" href="#">Products</a></li>
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block" href="#">Projects</a></li>
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block" href="#">Safety Standards</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-label-md mb-6 uppercase tracking-widest">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block" href="#">About</a></li>
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block" href="#">Contact Us</a></li>
+<li><a class="text-outline-variant hover:text-white hover:translate-x-1 transition-all inline-block text-secondary-fixed" href="#">Inquiry Center</a></li>
+</ul>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8 border-t border-white/10 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-outline-variant text-label-sm">© 2024 PlayTrade Global. Professional Playground Excellence.</p>
+<div class="flex gap-8">
+<a class="text-outline-variant text-label-sm hover:text-white" href="#">Privacy Policy</a>
+<a class="text-outline-variant text-label-sm hover:text-white" href="#">Terms of Trade</a>
+</div>
+</div>
+</footer>
+<!-- FAB for Inquiry -->
+<button class="fixed bottom-8 right-8 bg-primary text-on-primary w-16 h-16 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-[28px]" data-icon="mail">mail</span>
+<span class="absolute right-full mr-4 bg-on-background text-white px-4 py-2 rounded-xl text-label-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Request a Quote</span>
+</button>
+<script>
+        // Micro-interaction: Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md', 'py-3');
+                header.classList.remove('shadow-sm', 'py-4');
+            } else {
+                header.classList.add('shadow-sm', 'py-4');
+                header.classList.remove('shadow-md', 'py-3');
+            }
+        });
+
+        // Hover magnetic effect for cards (Simplified)
+        document.querySelectorAll('.product-card-hover').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body></html>

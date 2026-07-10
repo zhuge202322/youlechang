@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | PlayTrade Global</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, transparent, #004ac6 15%, #004ac6 85%, transparent);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-surface-variant": "#434655",
+                        "outline-variant": "#c3c6d7",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd761a",
+                        "safety-red": "#EF4444",
+                        "surface-ice": "#F8FAFC",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffe083",
+                        "on-tertiary-fixed": "#231b00",
+                        "tertiary": "#735c00",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#341100",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#0053db",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary": "#ffffff",
+                        "play-blue-dark": "#1E40AF",
+                        "success-green": "#22C55E",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed-dim": "#eec200",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#ffdbca",
+                        "on-secondary-container": "#5c2400",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#eeefff",
+                        "outline": "#737686",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#e5eeff",
+                        "tertiary-container": "#cea700",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#9d4300",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap-lg": "120px",
+                        "base": "8px",
+                        "section-gap-sm": "64px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary tracking-tight">PlayTrade Global</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Home</a>
+<a class="text-primary font-bold border-b-2 border-primary font-label-md text-label-md" href="#">About Us</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Products</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Portfolio</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg">Inquiry</button>
+</nav>
+</header>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative h-[60vh] flex items-center justify-center overflow-hidden mb-section-gap-sm">
+
+<div class="relative z-10 text-center px-margin-mobile max-w-4xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-6">
+                    Engineering the <span class="text-primary">Future of Play</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    From a local workshop to a global leader in indoor playground excellence. We blend imaginative design with rigorous engineering.
+                </p>
+</div>
+</section>
+<!-- Brand Story: Timeline -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap-lg">
+<div class="text-center mb-16">
+<span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">Our Journey</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">A Legacy of Innovation</h2>
+</div>
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 timeline-line hidden md:block"></div>
+<div class="space-y-12 md:space-y-0">
+<!-- 2008 -->
+<div class="relative flex flex-col md:flex-row items-center md:mb-24">
+<div class="md:w-1/2 md:pr-12 text-right hidden md:block">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">2008</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">PlayTrade Global was founded in a small studio, driven by a passion for creating safer, more engaging indoor play spaces for local communities.</p>
+</div>
+<div class="z-20 w-12 h-12 rounded-full bg-primary border-4 border-white shadow-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="md:w-1/2 md:pl-12 mt-4 md:mt-0">
+<div class="glass-card p-6 rounded-xl md:hidden">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">2008: The Spark</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">PlayTrade Global was founded in a small studio, driven by a passion for creating safer, more engaging indoor play spaces.</p>
+</div>
+<div class="hidden md:block">
+<div class="w-full h-48 rounded-xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500" data-alt="A nostalgic black and white photograph of a small, bright engineering studio with architectural blueprints and miniature playground models spread across a wooden table. Soft morning light streams through a window, highlighting the dust motes and creating a visionary, humble-beginnings atmosphere. The color palette is muted, emphasizing heritage and professional craftsmanship." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbjUPHggLLdIUN8OyXvPSUXt-_cOmeo8iAlXo1P1K-SgNC6PPJ5V8uGKdsfxeRogsJba8-r57yurZqvT4QF1ZUnbAhi-Jt7ML00ThQluSjojF1VogVS5F_PpyXop0IPE56OUXa1uDNxQrQbUMCbFpuPGR7lRS2lqWFaOUw0Okd6EyCPhhvodzucJNHy1jUXnpYnRaRjwKXtk5mZ1zscC6Oo2sVMprFLSaMBevuUSgHD54LOuLxmTwaAg')"></div>
+</div>
+</div>
+</div>
+<!-- 2015 -->
+<div class="relative flex flex-col md:flex-row-reverse items-center md:mb-24">
+<div class="md:w-1/2 md:pl-12 text-left hidden md:block">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">2015</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Achieved ISO and CE certification for our entire product line, marking our official entry into the European and American B2B markets.</p>
+</div>
+<div class="z-20 w-12 h-12 rounded-full bg-secondary-container border-4 border-white shadow-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="verified">verified</span>
+</div>
+<div class="md:w-1/2 md:pr-12 mt-4 md:mt-0">
+<div class="glass-card p-6 rounded-xl md:hidden">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">2015: Global Standards</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Achieved ISO and CE certification, marking our official entry into international B2B playground markets.</p>
+</div>
+<div class="hidden md:block">
+<div class="w-full h-48 rounded-xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500" data-alt="A clean, modern professional environment showing a wall of framed certificates in a bright corporate hallway. The lighting is crisp and cool, reflecting a sense of precision and high-level quality control. The image conveys trust and operational excellence through a minimalist, clinical aesthetic with subtle blue and gray tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWaRkIRrs9xl59ufGph8IiUyImkA7Sudab1DdI-ZINOyKQsB9tnBICmTB0eDhq3-YODPK0Nh6BARuNymmva55Gq_b9JDUhzE25BtdnmWU5lDqcx7y5pGDAQUd7winEP65gzbkXMWYlih2JNuT-20_S5H7QD9SdNESBy5ktf8LBlOlkfM1EBDVn1NFPEArStgMi1LES_bmhtnERITIE2batbZ0ecpk92pf7gFwSAZZRTXPO_VVZx1N4lg')"></div>
+</div>
+</div>
+</div>
+<!-- 2024 -->
+<div class="relative flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 md:pr-12 text-right hidden md:block">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Today</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Operating in over 50 countries with a massive 20,000 sqm automated manufacturing facility, we are the standard for professional playground excellence.</p>
+</div>
+<div class="z-20 w-12 h-12 rounded-full bg-success-green border-4 border-white shadow-xl flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="public">public</span>
+</div>
+<div class="md:w-1/2 md:pl-12 mt-4 md:mt-0">
+<div class="glass-card p-6 rounded-xl md:hidden">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Present: Global Impact</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Operating in 50+ countries with advanced automation, defining the future of professional playground excellence.</p>
+</div>
+<div class="hidden md:block">
+<div class="w-full h-48 rounded-xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500" data-alt="A breathtaking aerial view of a massive, ultra-modern industrial facility with solar panels on the roof and sleek architectural lines. The surrounding landscape is vibrant and green, contrasting with the clean, white and blue facade of the factory. The lighting is golden hour, casting long, soft shadows and imbuing the scene with a sense of immense scale and success." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUBFFFd7ITqjG3hpA2f-JSuJM7WS5rlM31xwUPmeHcOHukH1JPeNEMejn3W4CTM2Xhdxl4iaYTKaFHL9TIOGBn8Jk2Q1cbEevYD974ujg9_pAfCoOxaUzArwufMYbIi6ItaDmOquHglwqlX_QRnNkrzwSrOtVE5KqkWBCDZD2iO22W0M5r1NuvRIsBV0h4WlzGdAcZmf-W5RZjETELKnXvNkuOoKnDG7565RWMzsKFa6L2n70zP3-qrA')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Factory Tour -->
+<section class="bg-surface-container py-section-gap-lg overflow-hidden">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="md:w-1/2">
+<span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">Manufacturing Excellence</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Behind the Magic</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">Witness the precision engineering and high-tech quality control that goes into every single component we produce.</p>
+</div>
+<button class="flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all duration-300">
+<span>Virtual Video Tour</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="group relative rounded-2xl overflow-hidden h-96 shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A high-tech manufacturing floor where a robotic arm is precision-cutting vibrant orange playground plastics. Sparks are minimized by a cooling mist, creating a cinematic, industrial-chic look. The environment is impeccably clean and brightly lit with cool LED lights, emphasizing the fusion of heavy industry and toy-like colors." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-_tjPduCyUFx6EV-mDpT1heph-hnzGYd_Q2yaV0sJVXCODN5e4l7V4it0IZQK6q9Cd1JAYp9n3B6ZU6wciPdBjlsKkOFJWEdj4rx_d6MfUkc0a_bTRvKSdoO3ETQorbd1TJiY_AJn8jzTMHUOO_mLBQjg2y1pqgO5aWXxA6kVFL6qDQB_l6UfRQd5cGruQpCo4WJ8cbIx1spviVBf9KhVl_CakPwGWgD03Hx0x_pMeuas-kBNNicn3w')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<h4 class="font-headline-md text-headline-md">Precision CNC</h4>
+<p class="font-label-md text-label-md opacity-80">Automated structural cutting</p>
+</div>
+</div>
+<div class="group relative rounded-2xl overflow-hidden h-96 shadow-xl md:mt-12">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An advanced quality control laboratory where a technician in a white coat is testing the tensile strength of a colorful climbing rope. High-end digital sensors and screens display complex wave patterns in the background. The lighting is clinical and bright white, highlighting the brand's commitment to safety and engineering rigor." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfP2o670VclCU0sO5xFXh3zWpRBuOiVpLneRgsgiMERPmDlrvHPG9qnATF2qN_MLFAjRLsdMtDV4xXT_fG2WcBZ55Ayh-W5GxEy981BKwXfbSVPQWyReeMFB_i2sYIf1EegNjXIYbOQ2Vk2qKpdvcU6DWhTt34WHdRwElMHTw8-mzXUizIxtTXjiWbZZBkHPOfYiKhlqE4R7VGc-_-e1LUjnDy26Wjd-mcunP_K3ohSndLrBsBeat4IQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<h4 class="font-headline-md text-headline-md">QC Lab</h4>
+<p class="font-label-md text-label-md opacity-80">Rigorous safety stress-testing</p>
+</div>
+</div>
+<div class="group relative rounded-2xl overflow-hidden h-96 shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A wide-angle shot of the assembly line where large-scale indoor playground modules are being pre-assembled. The scene is filled with bright primary colors—reds, blues, and yellows—against a clean, grey industrial floor. The lighting is natural and expansive, creating an energetic and joyful professional manufacturing atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwg9OifS_m70zvtanHWUNal9wM1jYnoNODCi9twQ3ctHQTrm3SlQkM9KMW3sLVQnUGg6ZA36wviufLBSA0vvKl4vZpe5k6ZnW5ETB6JVQeJ7oqhKJldhYbt0UCMIdNt9vNf17aencR_HtonF1nQbPyPNh0ZD96lQXw1zeI9oIXGcjuzudWtWdfdoIsDEXsz7jxUwRHBYCgKFMxAxPHJ8vrr7g-wpaXLYiqVVfwwBxsLHbmYmBs19QHxQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<h4 class="font-headline-md text-headline-md">Final Assembly</h4>
+<p class="font-label-md text-label-md opacity-80">Pre-shipping quality checks</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Presence Stats -->
+<section class="py-section-gap-lg">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="glass-card rounded-[2rem] p-12 md:p-24 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary-container/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+<div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+<div class="space-y-4">
+<div class="text-primary font-display-lg text-display-lg">1000+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Projects Completed</div>
+<p class="font-body-md text-body-md text-on-surface-variant">From boutique cafes to mega-malls, our footprint is everywhere.</p>
+</div>
+<div class="space-y-4">
+<div class="text-secondary-container font-display-lg text-display-lg">50+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Countries Reached</div>
+<p class="font-body-md text-body-md text-on-surface-variant">A truly global network of distribution and installation experts.</p>
+</div>
+<div class="space-y-4">
+<div class="text-success-green font-display-lg text-display-lg">15+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Years Excellence</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Over a decade of refining the craft of play engineering.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Certifications -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap-lg">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">Certified for Safety</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Our products exceed the world's most stringent safety standards, ensuring peace of mind for operators and parents alike.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="glass-card p-10 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-primary transition-all duration-300">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-4xl" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<span class="font-headline-md text-headline-md block">TÜV SÜD</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Safety Tested</span>
+</div>
+<div class="glass-card p-10 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-primary transition-all duration-300">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-4xl" data-icon="policy">policy</span>
+</div>
+<span class="font-headline-md text-headline-md block">CE Marking</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">EU Compliance</span>
+</div>
+<div class="glass-card p-10 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-primary transition-all duration-300">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-4xl" data-icon="architecture">architecture</span>
+</div>
+<span class="font-headline-md text-headline-md block">ISO 9001</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">Quality Management</span>
+</div>
+<div class="glass-card p-10 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-primary transition-all duration-300">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-6 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-4xl" data-icon="health_and_safety">health_and_safety</span>
+</div>
+<span class="font-headline-md text-headline-md block">ASTM F1918</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">USA Standards</span>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="mb-section-gap-lg px-margin-mobile">
+<div class="max-w-4xl mx-auto text-center bg-on-background text-white rounded-[2.5rem] py-16 px-8 relative overflow-hidden">
+
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg mb-6">Ready to start your project?</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-80">Our consultants are ready to turn your vision into a playground reality.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary hover:bg-play-blue-dark text-white px-8 py-4 rounded-full font-label-md text-label-md transition-all duration-300 shadow-xl">Contact Sales</button>
+<button class="border-2 border-white/30 hover:border-white text-white px-8 py-4 rounded-full font-label-md text-label-md transition-all duration-300">Download Catalog</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background rounded-t-xl overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap-sm max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="font-headline-md text-headline-md font-extrabold text-white mb-6 block">PlayTrade Global</span>
+<p class="text-outline-variant font-body-md text-body-md mb-6">Leading the world in safety-first, imagination-driven indoor playground design and manufacturing.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-white hover:text-primary cursor-pointer transition-colors" data-icon="share">share</span>
+<span class="material-symbols-outlined text-white hover:text-primary cursor-pointer transition-colors" data-icon="language">language</span>
+</div>
+</div>
+<div>
+<h4 class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Products</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Projects</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">About Us</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Contact Sales</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest mb-6">Safety First</h4>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Safety Standards</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Installation Guide</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all duration-200 block translate-x-0 hover:translate-x-1 font-label-sm text-label-sm" href="#">Warranty Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-secondary-fixed font-label-md text-label-md uppercase tracking-widest mb-6">Subscribe</h4>
+<p class="text-outline-variant font-body-md text-body-md mb-4">Get the latest playground trends in your inbox.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container-low/10 border-none text-white rounded-lg px-4 py-2 w-full focus:ring-2 focus:ring-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg"><span class="material-symbols-outlined" data-icon="send">send</span></button>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8 border-t border-white/10 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-outline-variant font-label-sm text-label-sm">© 2024 PlayTrade Global. Professional Playground Excellence.</span>
+<div class="flex gap-8">
+<a class="text-outline-variant hover:text-white font-label-sm text-label-sm" href="#">Privacy Policy</a>
+<a class="text-outline-variant hover:text-white font-label-sm text-label-sm" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal effect for timeline dots
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('scale-125');
+                        entry.target.classList.add('ring-4');
+                        entry.target.classList.add('ring-primary/20');
+                    } else {
+                        entry.target.classList.remove('scale-125');
+                        entry.target.classList.remove('ring-4');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.shrink-0').forEach(dot => {
+                observer.observe(dot);
+            });
+        });
+    </script>
+</body></html>

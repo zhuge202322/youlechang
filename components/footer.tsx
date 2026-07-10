@@ -1,0 +1,16 @@
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { contact } from "@/data/site";
+import { Logo } from "./logo";
+
+export function Footer() {
+  return <footer className="footer">
+    <div className="footer-top container">
+      <div className="footer-brand"><Logo inverse/><p>Professional indoor playground solutions, engineered in Wenzhou and delivered worldwide.</p></div>
+      <div><h3>Explore</h3><Link href="/products">Products</Link><Link href="/projects">Global Projects</Link><Link href="/about">About SafeFun</Link></div>
+      <div><h3>Solutions</h3><Link href="/products?category=Indoor+Playground">Indoor Playground</Link><Link href="/products?category=Trampoline+Park">Trampoline Park</Link><Link href="/products?category=Ninja+Course">Ninja Course</Link></div>
+      <div><h3>Contact</h3><a href={`mailto:${contact.email}`}><Mail/> {contact.email}</a><a href={`tel:${contact.phone.replace(/\s/g,"")}`}><Phone/> {contact.phone}</a><p className="footer-address"><MapPin/> Wenzhou, Zhejiang, China</p></div>
+    </div>
+    <div className="footer-bottom container"><span>© {new Date().getFullYear()} SafeFun Amusement Equipment. All rights reserved.</span><Link href="/inquiry">Talk to Alicia <ArrowUpRight/></Link></div>
+  </footer>;
+}

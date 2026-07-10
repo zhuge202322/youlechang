@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inquiry | PlayTrade Global</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-surface-variant": "#434655",
+                        "outline-variant": "#c3c6d7",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd761a",
+                        "safety-red": "#EF4444",
+                        "surface-ice": "#F8FAFC",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffe083",
+                        "on-tertiary-fixed": "#231b00",
+                        "tertiary": "#735c00",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed": "#341100",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-tint": "#0053db",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary": "#ffffff",
+                        "play-blue-dark": "#1E40AF",
+                        "success-green": "#22C55E",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed-dim": "#eec200",
+                        "on-tertiary-container": "#4e3d00",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#ffb690",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#ffdbca",
+                        "on-secondary-container": "#5c2400",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-primary-container": "#eeefff",
+                        "outline": "#737686",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container": "#e5eeff",
+                        "tertiary-container": "#cea700",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#9d4300",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap-lg": "120px",
+                        "base": "8px",
+                        "section-gap-sm": "64px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl md:hidden">menu</span>
+<span class="font-headline-md text-headline-md font-extrabold text-primary tracking-tight">PlayTrade Global</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Products</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">Projects</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors" href="#">About</a>
+<a class="text-primary font-bold border-b-2 border-primary py-1" href="#">Inquiry</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md hover:shadow-lg transition-all active:scale-95">
+                Contact Sales
+            </button>
+</nav>
+</header>
+<main class="pt-24 pb-section-gap-lg">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-12 mb-16">
+<div class="relative overflow-hidden rounded-3xl p-12 md:p-24 bg-primary-container text-on-primary-container">
+<div class="absolute inset-0 z-0 opacity-20">
+
+</div>
+<div class="relative z-10 max-w-2xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6">Build Your Visionary Playground</h1>
+<p class="font-body-lg text-body-lg text-white/90">Connect with our global consultants to design, manufacture, and install world-class indoor play centers tailored to your market.</p>
+</div>
+</div>
+</section>
+<!-- Direct Contact & Inquiry Grid -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Direct Contact & Info -->
+<div class="lg:col-span-5 space-y-gutter">
+<div class="p-8 rounded-3xl bg-surface-container-low space-y-8">
+<h2 class="font-headline-md text-headline-md text-primary">Direct Communication</h2>
+<div class="space-y-4">
+<!-- Email -->
+<a class="flex items-center p-4 rounded-2xl bg-white hover:bg-primary/5 border border-outline-variant/30 transition-all group" href="mailto:sales@playtrade.global">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Email Us</p>
+<p class="text-body-md font-semibold">sales@playtrade.global</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline-variant">chevron_right</span>
+</a>
+<!-- Phone -->
+<a class="flex items-center p-4 rounded-2xl bg-white hover:bg-primary/5 border border-outline-variant/30 transition-all group" href="tel:+1800PLAYTRADE">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-4 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">phone</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Call Directly</p>
+<p class="text-body-md font-semibold">+1 (800) PLAY-TRADE</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline-variant">chevron_right</span>
+</a>
+<!-- WhatsApp -->
+<a class="flex items-center p-4 rounded-2xl bg-white hover:bg-success-green/5 border border-success-green/20 transition-all group" href="https://wa.me/1234567890">
+<div class="w-12 h-12 rounded-full bg-success-green/10 flex items-center justify-center text-success-green mr-4 group-hover:bg-success-green group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">WhatsApp Business</p>
+<p class="text-body-md font-semibold">Quick Chat Support</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline-variant">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Global Presence Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-6 rounded-3xl bg-white border border-outline-variant/20">
+<p class="font-label-md text-label-md text-primary mb-2">Asia Pacific</p>
+<p class="text-body-md font-bold mb-1">Guangzhou HQ</p>
+<p class="text-label-sm text-on-surface-variant">Global Logistics &amp; Manufacturing Hub</p>
+</div>
+<div class="p-6 rounded-3xl bg-white border border-outline-variant/20">
+<p class="font-label-md text-label-md text-primary mb-2">North America</p>
+<p class="text-body-md font-bold mb-1">Texas Logistics</p>
+<p class="text-label-sm text-on-surface-variant">Western Distribution &amp; Support</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Multi-step Inquiry Form -->
+<div class="lg:col-span-7">
+<div class="p-8 md:p-12 rounded-3xl bg-white shadow-xl border border-outline-variant/10 relative overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-md text-headline-md">Project Inquiry</h2>
+<div class="flex gap-2" id="step-indicators">
+<div class="w-8 h-1 rounded-full bg-primary transition-all"></div>
+<div class="w-8 h-1 rounded-full bg-surface-container-highest transition-all"></div>
+<div class="w-8 h-1 rounded-full bg-surface-container-highest transition-all"></div>
+</div>
+</div>
+<form class="space-y-8" id="inquiryForm">
+<!-- Step 1: Product Selection -->
+<div class="form-step active" id="step1">
+<h3 class="font-headline-sm font-bold mb-4">What type of project are you planning?</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="cursor-pointer border-2 border-outline-variant/30 rounded-2xl p-6 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="hidden" name="product" type="checkbox" value="Soft Play"/>
+<span class="material-symbols-outlined text-primary mb-2 block">toys</span>
+<p class="font-bold">Indoor Soft Play</p>
+<p class="text-label-sm text-on-surface-variant">Toddler &amp; Young Child Zones</p>
+</label>
+<label class="cursor-pointer border-2 border-outline-variant/30 rounded-2xl p-6 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="hidden" name="product" type="checkbox" value="Trampoline"/>
+<span class="material-symbols-outlined text-primary mb-2 block">sports_gymnastics</span>
+<p class="font-bold">Trampoline Parks</p>
+<p class="text-label-sm text-on-surface-variant">High-Energy Jumping Arenas</p>
+</label>
+<label class="cursor-pointer border-2 border-outline-variant/30 rounded-2xl p-6 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="hidden" name="product" type="checkbox" value="Adventure"/>
+<span class="material-symbols-outlined text-primary mb-2 block">explore</span>
+<p class="font-bold">Adventure Hubs</p>
+<p class="text-label-sm text-on-surface-variant">Ropes Courses &amp; Ninja Tags</p>
+</label>
+<label class="cursor-pointer border-2 border-outline-variant/30 rounded-2xl p-6 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+<input class="hidden" name="product" type="checkbox" value="Custom"/>
+<span class="material-symbols-outlined text-primary mb-2 block">architecture</span>
+<p class="font-bold">Custom Concept</p>
+<p class="text-label-sm text-on-surface-variant">Unique Themed Attractions</p>
+</label>
+</div>
+</div>
+<!-- Step 2: Project Details -->
+<div class="form-step" id="step2">
+<h3 class="font-headline-sm font-bold mb-6">Project Specifications</h3>
+<div class="space-y-6">
+<div>
+<label class="block font-label-md text-label-md mb-2">Available Area Size (m²)</label>
+<div class="relative">
+<input class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="e.g. 500" type="number"/>
+<span class="absolute right-4 top-4 text-on-surface-variant">m²</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2">Estimated Budget (USD)</label>
+<select class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary appearance-none">
+<option>$50k - $100k</option>
+<option>$100k - $250k</option>
+<option>$250k - $500k</option>
+<option>$500k+</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2">Upload Floor Plan (PDF/JPG)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-8 flex flex-col items-center justify-center bg-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">cloud_upload</span>
+<p class="text-label-md font-semibold">Drop your floor plan here</p>
+<p class="text-label-sm text-on-surface-variant">Max file size: 10MB</p>
+<input class="hidden" type="file"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Contact Info -->
+<div class="form-step" id="step3">
+<h3 class="font-headline-sm font-bold mb-6">Your Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="col-span-2">
+<label class="block font-label-md text-label-md mb-2">Full Name</label>
+<input class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2">Business Email</label>
+<input class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="john@company.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md mb-2">Company Name</label>
+<input class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="Leisure Corp" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block font-label-md text-label-md mb-2">Tell us more about your vision</label>
+<textarea class="w-full bg-surface border-none rounded-xl p-4 focus:ring-2 focus:ring-primary" placeholder="Any specific themes or requirements..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-8 border-t border-outline-variant/30">
+<button class="invisible px-6 py-3 rounded-full font-label-md text-on-surface-variant hover:bg-surface-container-high transition-all flex items-center gap-2" id="prevBtn" type="button">
+<span class="material-symbols-outlined">arrow_back</span> Back
+                            </button>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md hover:shadow-lg transition-all flex items-center gap-2 active:scale-95" id="nextBtn" type="button">
+                                Next Step <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="mt-section-gap-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<div class="lg:col-span-4 space-y-6">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg">Global Headquarters</h2>
+<p class="font-body-lg text-on-surface-variant">Strategically located in the heart of manufacturing excellence, our headquarters oversees all global operations from concept to container loading.</p>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<p class="font-body-md">Panyu District, Guangzhou, Guangdong, China</p>
+</div>
+<div class="flex items-start gap-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<p class="font-body-md">Mon - Sat: 9:00 AM - 6:00 PM (GMT+8)</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 h-[400px] rounded-3xl overflow-hidden relative shadow-inner">
+<div class="absolute inset-0 z-0" data-alt="A professional satellite-style map visualization of Guangzhou's Panyu district with high-contrast UI elements, glowing blue path markers, and clean architectural iconography. The aesthetic is tech-focused and corporate modern, utilizing the brand blue for primary landmarks. Soft atmospheric shadows create depth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAV9FCv3ipeb60L1hx2e9HqnSKqO309wmOfJA96e5i8htmOdEDCaURxFVxN4BiwTS7FnRZUHR-O4ht03bDFSciRCBcFCGGzVM6XbXYXOeUg9IrEdVj7jaCcQ7E95gPHPNb82Y0LxeSKgBDfYG3JhsUrrqnC5kpZYMubdFusxmNmMuDoixvoqzWdOFMkMW6Aw5MRLNfyQcGRvSXQrHVKg78V2IxiNtPwIiW-Gj1uR_C73DWy9X2z-UAXVQ')"></div>
+<div class="absolute inset-0 bg-primary/5 pointer-events-none"></div>
+<div class="absolute bottom-6 left-6 glass-card p-6 rounded-2xl flex items-center gap-4 animate-bounce">
+<div class="w-4 h-4 bg-primary rounded-full animate-ping"></div>
+<p class="font-label-md">PlayTrade Global HQ</p>
+</div>
+<!-- Marker for data-location logic -->
+<div class="hidden" data-location="Guangzhou, China" style=""></div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mt-section-gap-lg px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-4">Common Inquiries</h2>
+<p class="text-on-surface-variant">Quick answers to help you start your journey.</p>
+</div>
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="faq-item border border-outline-variant/30 rounded-2xl overflow-hidden bg-white">
+<button class="w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low transition-colors group" onclick="toggleFaq(this)">
+<span class="font-body-md font-bold text-on-background">What is the typical lead time for a custom park?</span>
+<span class="material-symbols-outlined text-primary group-[.active]:rotate-180 transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                            Custom design takes 1-2 weeks, followed by 4-6 weeks for precision manufacturing. Shipping depends on your global location, typically 3-5 weeks via sea freight.
+                        </div>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="faq-item border border-outline-variant/30 rounded-2xl overflow-hidden bg-white">
+<button class="w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low transition-colors group" onclick="toggleFaq(this)">
+<span class="font-body-md font-bold text-on-background">Are your playgrounds safety certified?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                            Yes, all our equipment meets or exceeds ASTM (USA) and EN-1176 (Europe) safety standards. We provide full certification documentation for every project.
+                        </div>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="faq-item border border-outline-variant/30 rounded-2xl overflow-hidden bg-white">
+<button class="w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low transition-colors group" onclick="toggleFaq(this)">
+<span class="font-body-md font-bold text-on-background">Do you offer international installation support?</span>
+<span class="material-symbols-outlined text-primary transition-transform">expand_more</span>
+</button>
+<div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+<div class="p-6 pt-0 text-on-surface-variant border-t border-outline-variant/10">
+                            We provide comprehensive CAD installation manuals. For larger projects, we can dispatch a lead engineer to your site to supervise local crews or handle the full install.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background text-white rounded-t-xl mt-section-gap-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap-sm max-w-container-max mx-auto">
+<div class="space-y-6">
+<span class="font-headline-md text-headline-md font-extrabold text-white tracking-tight">PlayTrade Global</span>
+<p class="text-label-sm font-label-sm text-outline-variant leading-relaxed">Global leader in professional playground manufacturing and B2B logistics. Transforming spaces into play since 2008.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-secondary-fixed mb-6 uppercase tracking-widest">Solutions</h4>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Indoor Soft Play</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Trampoline Parks</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Adventure Centers</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Custom Attractions</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-secondary-fixed mb-6 uppercase tracking-widest">Company</h4>
+<ul class="space-y-4">
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">About Us</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Projects Gallery</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Safety Standards</a></li>
+<li><a class="text-outline-variant hover:text-white transition-all hover:translate-x-1 inline-block" href="#">Global Logistics</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-secondary-fixed mb-6 uppercase tracking-widest">Newsletter</h4>
+<p class="text-label-sm text-outline-variant mb-4">Get the latest playground trends and safety updates.</p>
+<div class="flex gap-2">
+<input class="bg-surface/10 border-none rounded-lg px-4 py-2 text-sm flex-grow focus:ring-1 focus:ring-primary" placeholder="Email Address" type="email"/>
+<button class="bg-primary px-4 py-2 rounded-lg text-white material-symbols-outlined">send</button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-label-sm text-outline-variant">© 2024 PlayTrade Global. Professional Playground Excellence.</p>
+<div class="flex gap-6">
+<a class="text-label-sm text-outline-variant hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-sm text-outline-variant hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Multi-step form logic
+        const steps = document.querySelectorAll('.form-step');
+        const indicators = document.querySelector('#step-indicators').children;
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let currentStep = 0;
+
+        function updateForm() {
+            steps.forEach((step, idx) => {
+                step.classList.toggle('active', idx === currentStep);
+            });
+
+            Array.from(indicators).forEach((ind, idx) => {
+                ind.classList.toggle('bg-primary', idx === currentStep);
+                ind.classList.toggle('bg-surface-container-highest', idx !== currentStep);
+            });
+
+            prevBtn.classList.toggle('invisible', currentStep === 0);
+            
+            if (currentStep === steps.length - 1) {
+                nextBtn.innerHTML = 'Submit Inquiry <span class="material-symbols-outlined">check_circle</span>';
+                nextBtn.classList.add('bg-success-green');
+            } else {
+                nextBtn.innerHTML = 'Next Step <span class="material-symbols-outlined">arrow_forward</span>';
+                nextBtn.classList.remove('bg-success-green');
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateForm();
+            } else {
+                alert('Thank you! Your inquiry has been sent. Our sales team will contact you within 24 hours.');
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateForm();
+            }
+        });
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.material-symbols-outlined');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close others
+                document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
+                document.querySelectorAll('.faq-item button .material-symbols-outlined').forEach(i => i.style.transform = 'rotate(0deg)');
+                
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Magnetic Effect on Buttons
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', e => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+    </script>
+</body></html>

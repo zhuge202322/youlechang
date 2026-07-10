@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mega Jungle Adventure Soft Play | PlayTrade Global</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .magnetic-button {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .magnetic-button:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+        .product-card-zoom:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-surface-variant": "#434655",
+                    "outline-variant": "#c3c6d7",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd761a",
+                    "safety-red": "#EF4444",
+                    "surface-ice": "#F8FAFC",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffe083",
+                    "on-tertiary-fixed": "#231b00",
+                    "tertiary": "#735c00",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed": "#341100",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-tint": "#0053db",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary": "#ffffff",
+                    "play-blue-dark": "#1E40AF",
+                    "success-green": "#22C55E",
+                    "on-background": "#0b1c30",
+                    "tertiary-fixed-dim": "#eec200",
+                    "on-tertiary-container": "#4e3d00",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed-dim": "#ffb690",
+                    "primary": "#004ac6",
+                    "secondary-fixed": "#ffdbca",
+                    "on-secondary-container": "#5c2400",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-primary-container": "#eeefff",
+                    "outline": "#737686",
+                    "on-surface": "#0b1c30",
+                    "inverse-primary": "#b4c5ff",
+                    "surface-container": "#e5eeff",
+                    "tertiary-container": "#cea700",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary": "#9d4300",
+                    "surface-variant": "#d3e4fe",
+                    "primary-fixed": "#dbe1ff",
+                    "primary-container": "#2563eb",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#783200",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap-lg": "120px",
+                    "base": "8px",
+                    "section-gap-sm": "64px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- Top Navigation (Shared Component Integration) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">PlayTrade Global</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary font-label-md text-label-md" href="#">Indoor Soft Play</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Trampoline Parks</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Adventure Hubs</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-medium hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Portfolio</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md magnetic-button shadow-md">
+                Inquiry
+            </button>
+</nav>
+</header>
+<main class="pt-32 pb-section-gap-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- 1. Product Gallery & Main Info Bento-ish Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Gallery Section -->
+<section class="lg:col-span-7 space-y-4">
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-low shadow-sm group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A professional-grade indoor soft play equipment structure with a vibrant jungle theme. The structure features various shades of green and earthy browns, with stylized animal cutouts and leafy textures. It is set in a spacious, bright showroom with soft, directional lighting that highlights the high-quality synthetic leather and foam padding. The style is modern, professional, and captures the premium build quality of industrial playground equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2HIdVglAggjptypiigUKvR5KPaiFZcQM6id3XMHf3jW9tc0F3n-X1CkzMEPqY18emTgRx2OG0n3uyipWhOTu_GYKJzaPnzX1bOSpZvDuLUy_D8BU-q_IY6029FATR7PaO1i0RANumbZ3FQEDJe3ld-CMNDaymN0545GyNtM9it49GKptd7Zt58fmNXuMKuOtTppvJbEt3LFhLS8ISUegyZiW3Z6WFN40XrNXT6PHoRq7x0FXDRQ2msg"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-success-green text-white px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span> Safety Certified
+                        </span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<button class="aspect-square rounded-lg overflow-hidden border-2 border-primary p-0.5">
+<img class="w-full h-full object-cover rounded-md" data-alt="A detailed close-up shot of the jungle soft play materials, focusing on the high-density foam padding and the vibrant green vinyl covering. The lighting is crisp and clean, emphasizing the durable and easy-to-clean surface texture. The aesthetic is bright and commercial, showcasing the professional-grade manufacturing standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxjpYtuz2CKspwEfZa50kMWoYmA5FcfgYRofdWnvzgJ3kGrMmtzacDw0hgpNOyZeF2pK8a2Fwj5TtluCzrU6OQenfVwRzTmSTVURjOCRdvMyJuZKj41R8GQYzKjTkQGUHbehIM2wmo3oU9V6XsFQhSYEYkxGclv0f5d8NA8VYjjoj0lzLXtEGzCChTBZXH-zWqgFPqYumX_no6LRwb1uZykIMGTXvrANGf0NnCC_w9RXBICfIbj-R_OQ"/>
+</button>
+<button class="aspect-square rounded-lg overflow-hidden border border-outline-variant hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="A wide-angle perspective of the jungle-themed soft play playground, showing a variety of obstacles like mini slides and soft climbing hills. The environment is well-lit with neutral tones, allowing the colorful play equipment to stand out. The image is captured with a high-end architectural photography style, focusing on clean lines and safe corners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANXNfLi13FC2qCvoAIabQNom7RFCbg-2lb9t-eF-BK8_rW_aeI1Xq8cTGCo7JGWPW6O26PWad2K9_Vi6itE7N51XuhhBTZRTebWsRmGDR5f57Ok7N74pkLPZl7O2HPQSzTQ5eCe85WNcqNgR8dVCjzSlDu5RoMJDJYkqHqSkQ4astyDrQ71-iSkswrP5kDMW1d5wsZHNOTspB-xPwknqy1AiW9NLr2oLKzgRyPGTPyxp7x6PialUo54Q"/>
+</button>
+<button class="aspect-square rounded-lg overflow-hidden border border-outline-variant hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="A focused shot of an obstacle part within the jungle adventure soft play, featuring a friendly-looking lion cutout made of soft, safe materials. The colors are warm and inviting, against a clean white background. This image highlights the imaginative design and attention to detail that characterizes the PlayTrade brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_z-BtifEDgGVgfdLA6_g8SjBPlPhpgNpOhDxXNxbxGilNg7HeC-yNeGUuwV17ARx3l8_q9IWib-AHykZU5693cXjK5_Mm32O_Ihom7O3GjNegG31rHGI6gKyek10Xi4Ad2tp1vNk9zXGfS7105LxQGz_7c9fJ2_-fYIrPt50zoUqIUYfFLMxiv85za26JTeunY_ognLM0XpWCeB6gVSfd9GujN3h003Shwg_JmeJE2bijZ2KM9eDO-w"/>
+</button>
+<button class="aspect-square rounded-lg overflow-hidden border border-outline-variant hover:border-primary transition-colors relative group">
+<img class="w-full h-full object-cover blur-[1px]" data-alt="A lifestyle photo of a modern, clean indoor play center where the jungle adventure equipment is installed. The background is slightly blurred, emphasizing the playground's presence in a commercial setting. The lighting is warm and joyful, reflecting a professional yet playful atmosphere suitable for a B2B catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB302a_dVsuoUESwSJjlk1iqKIKsqO5xtydblqQZKN3N1R7Jlsl4EehZnJyEfEQvPAlM6KYdtUUvZ8hGBIH5esWkIt4CdQmA6GTlxJIzdkE7tLH1H_z54ZwsZHlM5U9g1X7ezV5bmNIGn0U8uE413LLnC5MTwghhDkKvCjubeKZ9nPG6WTWzJep2xrFhJ6XCRNh_82-Eu8YuNgAd4vyq_-alI-4GsAdfXEBjOcnqTYQpxFHzirRbFr3OQ"/>
+<div class="absolute inset-0 flex items-center justify-center bg-on-background/20 text-white font-label-md text-label-md">+4 View All</div>
+</button>
+</div>
+</section>
+<!-- Main Info Section -->
+<section class="lg:col-span-5 flex flex-col gap-8">
+<div>
+<span class="text-secondary font-label-md text-label-md tracking-widest uppercase">Premium Series</span>
+<h2 class="font-display-lg text-display-lg mt-2 text-on-surface leading-tight">Mega Jungle Adventure Soft Play</h2>
+<div class="flex items-center gap-6 mt-4">
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">SKU</span>
+<span class="text-on-surface font-body-md text-body-md font-semibold">PT-JNG-4002</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Age Range</span>
+<span class="text-on-surface font-body-md text-body-md font-semibold">3 - 12 Years</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Capacity</span>
+<span class="text-on-surface font-body-md text-body-md font-semibold">15 - 20 Children</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container rounded-2xl border border-white/50 relative">
+<h3 class="font-headline-md text-headline-md mb-4">Product Highlights</h3>
+<p class="text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                        Transform your commercial space into a vibrant jungle sanctuary. Engineered for heavy usage in daycare centers and malls, our flagship soft play series combines imaginative design with unmatched industrial durability.
+                    </p>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">BPA Free</span>
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">EN1176 Standard</span>
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">UV Resistant</span>
+</div>
+</div>
+<!-- Floating Quote Widget (Desktop) -->
+<div class="lg:sticky lg:top-24 p-8 bg-on-background text-white rounded-3xl shadow-2xl space-y-6">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline-variant">Starting From</p>
+<p class="font-headline-lg text-headline-lg">$2,450.00</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-secondary-container" data-icon="request_quote">request_quote</span>
+</div>
+<button class="w-full bg-primary py-4 rounded-xl font-label-md text-label-md font-bold uppercase tracking-widest hover:bg-play-blue-dark transition-all duration-300 magnetic-button">
+                        Get Free Quote
+                    </button>
+<div class="flex items-center justify-center gap-4 text-outline-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="local_shipping">local_shipping</span> Global Shipping</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]" data-icon="construction">construction</span> Expert Install</span>
+</div>
+</div>
+</section>
+</div>
+<!-- 3. Features Section -->
+<section class="mt-section-gap-lg">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg">Built for Safety, Designed for Joy</h2>
+<div class="h-1.5 w-24 bg-primary mx-auto mt-6 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="p-8 bg-surface-container-low rounded-2xl hover:shadow-lg transition-shadow border border-white">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="eco">eco</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">Eco-Materials</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Crafted with 100% recyclable, non-toxic PVC fabric and organic dyes for the safest environment.</p>
+</div>
+<div class="p-8 bg-surface-container-low rounded-2xl hover:shadow-lg transition-shadow border border-white">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="layers">layers</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">HD Foam Core</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">High-density shock-absorbing foam core maintains its structural integrity even after 10,000+ impacts.</p>
+</div>
+<div class="p-8 bg-surface-container-low rounded-2xl hover:shadow-lg transition-shadow border border-white">
+<div class="w-12 h-12 bg-success-green/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-success-green text-3xl" data-icon="clean_hands">clean_hands</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">Easy Maintenance</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Anti-bacterial coating allows for rapid sanitization with standard commercial cleaning agents.</p>
+</div>
+<div class="p-8 bg-surface-container-low rounded-2xl hover:shadow-lg transition-shadow border border-white">
+<div class="w-12 h-12 bg-play-blue-dark/10 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-play-blue-dark text-3xl" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 text-on-surface">Customizable</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Modular components allow for unique configurations to fit your specific room dimensions.</p>
+</div>
+</div>
+</section>
+<!-- 4. Technical Specs Table -->
+<section class="mt-section-gap-lg">
+<h3 class="font-headline-lg text-headline-lg mb-8">Technical Specifications</h3>
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-outline-variant/30">
+<table class="w-full text-left">
+<thead class="bg-surface-container text-on-surface">
+<tr>
+<th class="px-8 py-4 font-label-md text-label-md">Specification</th>
+<th class="px-8 py-4 font-label-md text-label-md">Detail Value</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Dimensions (L x W x H)</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold">4500mm x 3000mm x 2500mm</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Frame Material</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold">Galvanized Steel Pipe with 48mm diameter</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Safety Netting</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold">High-strength PP mesh, UV stabilized</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Soft Padding Thickness</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold">20mm - 40mm EPE Foam</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Installation Time</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold">6-8 Hours (2 Technicians)</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-body-md text-body-md text-on-surface-variant">Warranty</td>
+<td class="px-8 py-4 font-body-md text-body-md font-semibold text-success-green">5-Year Structural Integrity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- 5. Related Products Grid -->
+<section class="mt-section-gap-lg">
+<div class="flex items-end justify-between mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg">Complete Your Playground</h2>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">Recommended additions for a holistic play experience.</p>
+</div>
+<a class="hidden md:flex items-center gap-2 text-primary font-label-md text-label-md group" href="#">
+                    Browse Collection <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group product-card-zoom bg-surface-ice rounded-2xl overflow-hidden shadow-sm border border-white hover:shadow-xl transition-all duration-500">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500" data-alt="A brightly colored soft play ball pit filled with thousands of multicolored plastic balls. The pit is surrounded by high-safety soft walls in a clean, professional playground setting. The lighting is vibrant and energetic, highlighting the glossy finish of the balls and the soft padding of the enclosure. The image style is polished and commercial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy-nFKsITi-8pxWNq70Qb4CRsttxsUj63hNONuuLuhk2GF4Lu7c3CQQ5aIqpi9_uLZZsFX5_wjmykTLPV7s54QsrRfOORYh9XzgzZO34ypeZHUlABMhG3McievHJLMksWU4sQlJzHmtgHfMmDRrY15u7Lr2TDTM28TF0ItoEhFEzC_ov0hw39qkE3e9N8jTyJ2Pgz6iVjWTKicS0IDBTFtvKYGnlywV74exosdl6YXjY4Z5QV78P5VBw"/>
+<div class="absolute top-3 right-3">
+<span class="bg-white/90 backdrop-blur-md px-2 py-1 rounded text-primary font-label-sm text-label-sm">Best Seller</span>
+</div>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Ocean Ball Pit Module</h4>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2">The perfect modular addition featuring 3000+ heavy-duty safe play balls.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-label-md font-bold text-primary">$890.00</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-2 rounded-full transition-colors" data-icon="add_circle">add_circle</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group product-card-zoom bg-surface-ice rounded-2xl overflow-hidden shadow-sm border border-white hover:shadow-xl transition-all duration-500">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500" data-alt="A set of modular soft climbing blocks and wedges designed for toddlers. The blocks are covered in primary-colored industrial-grade vinyl and are arranged in an inviting configuration on a clean, light gray floor. The lighting is soft and shadowless, emphasizing the safe, rounded edges and premium construction. The image captures the professional B2B product photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANL_Myy6vwff7pooiKYGr9mMcTBCgi6lIY25PFXY8DL0XnemtTOU2NQKBs5VlSr33OBSaBYCXMmJBnsX8zohoa0vT2UOQBejUc1kgsN53Pnje6q2ys4f4xQIr8Bf4BKUKNLX7z06B68MJSRQYYv2TVuxDzwIFzulhrPxFCpqTiHtbGjfYcb9x2A0yfliCVsE9AyTjXaGZEBM9FPdytLdQPzZNX5dm-3KuwB4X834eS1pKRTYG1jGhB6A"/>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Toddler Ascent Steps</h4>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2">Low-impact climbing blocks designed for cognitive and motor development.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-label-md font-bold text-primary">$450.00</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-2 rounded-full transition-colors" data-icon="add_circle">add_circle</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group product-card-zoom bg-surface-ice rounded-2xl overflow-hidden shadow-sm border border-white hover:shadow-xl transition-all duration-500">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500" data-alt="Industrial-grade interlocking rubber floor mats for a children's playground. The mats are shown in a clean, modern facility, featuring a mix of forest green and sky blue colors. The image is a low-angle shot that highlights the non-slip texture and the precision of the interlocking joints. The style is technical and professional, reflecting the safety standards required for high-traffic public spaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcwK797z_Ehu-oXhnl5tjQIrRJ2A5wz_YR7AzMzqWO_wulekVFNQBsxws_pzkxQRVDtnKHDEWn_J-unwPgmxPWNV6zmSb2AYIRlVoFVDAiUglF2pifgYhyq5YRD5_86P43la_d1JQMdwnw0QDZT0JeIx8TTtJEmLoI7ea2WwPHrGoLoPqY5SJXXThELt6-LLoecBfSkw2Ply8eJilJGBOcTwGGZyaRVXijuWnxWLZ1888W5tsF6hkBfA"/>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2">Safe-Step Flooring</h4>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2">20mm interlocking rubber mats for maximum fall protection and comfort.</p>
+<div class="mt-6 flex justify-between items-center">
+<span class="font-label-md text-label-md font-bold text-primary">$120.00 / sqm</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary/10 p-2 rounded-full transition-colors" data-icon="add_circle">add_circle</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. Footer (Shared Component Integration) -->
+<footer class="bg-on-background dark:bg-surface-container-lowest w-full rounded-t-3xl mt-section-gap-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap-sm max-w-container-max mx-auto text-white">
+<div class="space-y-6">
+<h2 class="font-headline-md text-headline-md font-extrabold text-white">PlayTrade Global</h2>
+<p class="font-body-md text-body-md text-outline-variant max-w-xs">Leading the global trade in professional indoor play equipment with uncompromised safety standards.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary-fixed cursor-pointer" data-icon="language">language</span>
+<span class="material-symbols-outlined text-secondary-fixed cursor-pointer" data-icon="chat">chat</span>
+<span class="material-symbols-outlined text-secondary-fixed cursor-pointer" data-icon="public">public</span>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Quick Links</h3>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Products</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Projects</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">About Us</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Safety Standards</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Categories</h3>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Indoor Soft Play</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Trampoline Parks</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Adventure Hubs</a></li>
+<li><a class="font-body-md text-body-md text-outline-variant hover:text-white transition-colors block py-1" href="#">Ninja Courses</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h3 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Newsletter</h3>
+<p class="font-body-md text-body-md text-outline-variant">Get the latest B2B trends and playground design tips.</p>
+<div class="flex flex-col gap-2">
+<input class="bg-white/10 border-transparent focus:border-primary focus:ring-0 rounded-lg px-4 py-3 text-white" placeholder="Your work email" type="email"/>
+<button class="bg-primary hover:bg-play-blue-dark transition-colors px-6 py-3 rounded-lg font-label-md text-label-md font-bold">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="border-t border-white/5 py-8 text-center px-margin-mobile">
+<p class="font-label-sm text-label-sm text-outline-variant">© 2024 PlayTrade Global. Professional Playground Excellence. All Rights Reserved.</p>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-button').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.05)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Simple thumbnail gallery logic
+        const thumbnails = document.querySelectorAll('.grid.grid-cols-4 button');
+        const mainImage = document.querySelector('.lg\\:col-span-7 img');
+        
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                const newSrc = thumb.querySelector('img').src;
+                const newAlt = thumb.querySelector('img').getAttribute('data-alt');
+                mainImage.style.opacity = '0';
+                setTimeout(() => {
+                    mainImage.src = newSrc;
+                    mainImage.setAttribute('data-alt', newAlt);
+                    mainImage.style.opacity = '1';
+                }, 200);
+                
+                thumbnails.forEach(t => t.classList.remove('border-primary', 'border-2'));
+                thumbnails.forEach(t => t.classList.add('border-outline-variant', 'border'));
+                thumb.classList.add('border-primary', 'border-2');
+                thumb.classList.remove('border-outline-variant', 'border');
+            });
+        });
+    </script>
+</body></html>
