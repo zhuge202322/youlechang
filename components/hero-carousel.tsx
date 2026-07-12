@@ -99,11 +99,11 @@ export function HeroCarousel() {
         </h1>
         <p>
           We manufacture amusement equipment and design overall solutions for your parties and
-          parks. We’ll make all creative thoughts come to true.
+          parks. We&apos;ll make all creative thoughts come to true.
         </p>
         <div className="hero-actions">
-          <Link className="button button-yellow" href="/products">
-            Explore Products <ArrowRight />
+          <Link className="button button-yellow" href="/solutions">
+            Explore Solutions <ArrowRight />
           </Link>
           <Link className="button button-glass" href="/inquiry">
             Start Your Project

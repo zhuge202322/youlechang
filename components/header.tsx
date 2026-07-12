@@ -8,7 +8,7 @@ import { Logo } from "./logo";
 import { LanguageSelector } from "./language-selector";
 
 const links = [
-  ["/", "Home"], ["/products", "Products"], ["/projects", "Projects"], ["/about", "About Us"], ["/blog", "Blog"],
+  ["/", "Home"], ["/products", "Products"], ["/solutions", "Solutions"], ["/projects", "Projects"], ["/blog", "Blog"], ["/about", "About Us"],
 ];
 
 export function Header() {

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cta } from "@/components/cta";
 import { ProductCatalog } from "@/components/product-catalog";
-import { TrustStrip } from "@/components/trust-strip";
 import { products } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -12,12 +11,11 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return <>
-    <section className="page-hero compact container">
+    <section className="page-hero compact container catalog-hero">
       <span className="eyebrow">Product catalog</span>
-      <h1>Play systems for every wonder park</h1>
-      <p>Explore commercial-grade amusement equipment, then talk to our team about a solution tailored to your venue.</p>
+      <h1>Products of different sizes, styles, shapes, materials, functions are optional</h1>
+      <p>We are committed to providing playgroud equipment that fosters the comprehensive development of children&apos;s abilities and intellect.</p>
     </section>
-    <TrustStrip/>
     <Suspense fallback={<div className="section container">Loading products…</div>}>
       <ProductCatalog products={products}/>
     </Suspense>

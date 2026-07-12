@@ -13,9 +13,9 @@ export default function ProjectsPage() {
     <section className="projects-hero">
       <div className="container">
         <div>
-          <span className="eyebrow">International experience</span>
-          <h1>Play ideas without borders.</h1>
-          <p>From shopping malls to resorts and family entertainment centers, we adapt every project to its audience, venue and commercial ambition.</p>
+          <span className="eyebrow">Successful Cases</span>
+          <h1>What we made has been bringing pleasure to people worldwide.</h1>
+          <p>Our playground equipment serves well in malls, resorts, school, parks and so on venues.</p>
           <div className="hero-stats"><span><b>20+</b>Years of experience</span><span><b>Worldwide</b>Project support</span></div>
         </div>
         <div className="globe-card"><Globe2/><span>Wenzhou</span><i/><i/><i/><p>Designed here.<br/>Enjoyed everywhere.</p></div>
@@ -23,7 +23,6 @@ export default function ProjectsPage() {
     </section>
     <TrustStrip/>
     <section className="section container">
-      <div className="section-heading center"><span className="eyebrow">Selected work</span><h2>Built around local stories</h2><p>Every venue deserves a playground that feels unmistakably its own.</p></div>
       <div className="projects-grid">{projects.map((project, index) => <article key={project.city} className={index === 0 ? "featured-project" : ""}>
         <div><Image src={project.image} alt={`${project.city} ${project.type}`} fill sizes={index === 0 ? "100vw" : "50vw"}/></div>
         <section><span>{project.country}</span><h3>{project.city}</h3><p>{project.type}</p><dl><dt>Area</dt><dd>{project.area}</dd><dt>Service</dt><dd>Design & Supply</dd></dl><Link href="/inquiry">Build something similar <ArrowUpRight/></Link></section>

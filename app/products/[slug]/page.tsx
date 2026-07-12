@@ -1,20 +1,177 @@
 import type { Metadata } from "next";
+import { Layers3, Leaf, Sparkles, Wrench } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Leaf, Layers3, Sparkles, Wrench } from "lucide-react";
 import { Cta } from "@/components/cta";
-import { ProductGallery } from "@/components/product-gallery";
 import { ProductCard } from "@/components/product-card";
+import { ProductGallery } from "@/components/product-gallery";
 import { products } from "@/data/site";
 
-export function generateStaticParams(){return products.map(p=>({slug:p.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=products.find(x=>x.slug===slug);return {title:p?.name||"Product"}}
+type ProductPageProps = {
+  params: Promise<{ slug: string }>;
+};
 
-export default async function ProductPage({params}:{params:Promise<{slug:string}>}){
- const {slug}=await params; const product=products.find(p=>p.slug===slug); if(!product)notFound();
- const gallery=[product.image,...products.filter(p=>p.slug!==slug).slice(0,3).map(p=>p.image)];
- const features=[{icon:Leaf,title:"Thoughtful materials",text:"Durable, easy-clean finishes selected for busy commercial environments."},{icon:Layers3,title:"Built for daily play",text:"Layered protection and robust components support demanding venue operations."},{icon:Sparkles,title:"Distinctive themes",text:"Colors, graphics and play events can be tailored to your concept."},{icon:Wrench,title:"Installation support",text:"Clear drawings, component labeling and practical guidance simplify assembly."}];
- return <><section className="product-detail section container"><ProductGallery images={gallery} name={product.name}/><div className="product-info"><span className="eyebrow">{product.category}</span><h1>{product.name}</h1><div className="detail-facts"><span><small>SKU</small>{product.code}</span><span><small>Age range</small>{product.age}</span><span><small>Scale</small>{product.size}</span></div><div className="highlight-box"><h2>Product highlights</h2><p>{product.description} Built around your venue and commercial goals, this system balances exciting play value with practical operation and maintenance.</p><div><span>Custom Layout</span><span>Easy Maintenance</span><span>Export Ready</span></div></div><a className="button detail-quote" href="/inquiry">Request a tailored quote</a></div></section>
- <section className="section surface"><div className="container"><div className="section-heading center"><span className="eyebrow">The SafeFun standard</span><h2>Designed for joy. Engineered for real life.</h2></div><div className="benefit-grid">{features.map(({icon:Icon,title,text})=><article key={title}><Icon/><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
- <section className="section container specs"><div><span className="eyebrow">Technical overview</span><h2>Plan with confidence</h2><p>Final specifications are confirmed after we review your venue and local requirements.</p></div><dl><div><dt>Recommended venue</dt><dd>{product.venue}</dd></div><div><dt>Age range</dt><dd>{product.age}</dd></div><div><dt>Structure</dt><dd>Galvanized steel with protective padding</dd></div><div><dt>Finish</dt><dd>Commercial easy-clean soft materials</dd></div><div><dt>Design service</dt><dd>Custom layout and theme available</dd></div><div><dt>Installation</dt><dd>Drawings and remote guidance included</dd></div></dl></section>
- <section className="section container"><div className="section-row"><div className="section-heading"><span className="eyebrow">You may also like</span><h2>More ways to play</h2></div></div><div className="product-grid">{products.filter(p=>p.slug!==slug).slice(0,3).map(p=><ProductCard key={p.slug} product={p}/>)}</div></section><Cta/></>;
+export function generateStaticParams() {
+  return products.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+
+  return {
+    title: product?.name ?? "Product",
+    description: product?.description,
+  };
+}
+
+const features = [
+  {
+    icon: Leaf,
+    title: "Thoughtful materials",
+    text: "Durable, easy-clean materials are selected for busy commercial play environments.",
+  },
+  {
+    icon: Layers3,
+    title: "Built for daily play",
+    text: "Practical structures and protective elements support frequent, active use.",
+  },
+  {
+    icon: Sparkles,
+    title: "Flexible combinations",
+    text: "Sizes, colors and functions can be coordinated with your venue and audience.",
+  },
+  {
+    icon: Wrench,
+    title: "Installation support",
+    text: "Clear drawings, component labeling and practical guidance simplify assembly.",
+  },
+];
+
+export default async function ProductPage({ params }: ProductPageProps) {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+
+  if (!product) {
+    notFound();
+  }
+
+  const sameCategory = products.filter(
+    (item) => item.slug !== product.slug && item.category === product.category,
+  );
+  const otherProducts = products.filter(
+    (item) => item.slug !== product.slug && item.category !== product.category,
+  );
+  const relatedProducts = [...sameCategory, ...otherProducts].slice(0, 3);
+
+  return (
+    <>
+      <section className="product-detail section container">
+        <ProductGallery images={[product.image]} name={product.name} />
+        <div className="product-info">
+          <span className="eyebrow">{product.category}</span>
+          <h1>{product.name}</h1>
+          <div className="detail-facts">
+            <span>
+              <small>SKU</small>
+              {product.code}
+            </span>
+            <span>
+              <small>Age range</small>
+              3+ Years
+            </span>
+            <span>
+              <small>Scale</small>
+              {product.size}
+            </span>
+          </div>
+          <div className="highlight-box">
+            <h2>Product highlights</h2>
+            <p>
+              {product.description} The final size, color and combination can be adjusted to fit
+              your project.
+            </p>
+            <div>
+              <span>Custom Size</span>
+              <span>Flexible Style</span>
+              <span>Export Ready</span>
+            </div>
+          </div>
+          <Link className="button detail-quote" href="/inquiry">
+            Request a tailored quote
+          </Link>
+        </div>
+      </section>
+
+      <section className="section surface">
+        <div className="container">
+          <div className="section-heading center">
+            <span className="eyebrow">The SafeFun standard</span>
+            <h2>See how we manage details to bring pleasure to you</h2>
+          </div>
+          <div className="benefit-grid">
+            {features.map(({ icon: Icon, title, text }) => (
+              <article key={title}>
+                <Icon aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section container specs">
+        <div>
+          <span className="eyebrow">Technical overview</span>
+          <h2>Check the details</h2>
+          <p>
+            Final specifications are confirmed after we review your venue and local
+            requirements.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Recommended venue</dt>
+            <dd>{product.venue}</dd>
+          </div>
+          <div>
+            <dt>Age range</dt>
+            <dd>3+ Years</dd>
+          </div>
+          <div>
+            <dt>Structure</dt>
+            <dd>Solid, Soft / Tough</dd>
+          </div>
+          <div>
+            <dt>Raw Material</dt>
+            <dd>Wood/Plastics/Silicone/Fabric/metal...</dd>
+          </div>
+          <div>
+            <dt>Design service</dt>
+            <dd>Custom layout and theme available</dd>
+          </div>
+          <div>
+            <dt>Installation</dt>
+            <dd>Drawings and remote guidance included</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="section container">
+        <div className="section-row">
+          <div className="section-heading">
+            <span className="eyebrow">You may also like</span>
+            <h2>More ways to play</h2>
+          </div>
+        </div>
+        <div className="product-grid">
+          {relatedProducts.map((item) => (
+            <ProductCard key={item.slug} product={item} />
+          ))}
+        </div>
+      </section>
+      <Cta />
+    </>
+  );
 }
