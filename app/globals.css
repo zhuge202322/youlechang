@@ -274,6 +274,7 @@
 .product-copy{display:flex;flex:1;flex-direction:column}
 .product-copy p{min-height:0}
 .card-meta{margin-top:auto;padding-top:18px}
+.product-detail + .detail-specs{padding-top:0}
 .search-box button{width:44px;height:44px;cursor:pointer}
 .filter-chips button{min-height:44px}
 .footer-top>div:not(:first-child)>a{line-height:1.45}

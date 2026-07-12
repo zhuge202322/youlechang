@@ -145,7 +145,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           <div>
             <dt>Raw Material</dt>
-            <dd>Wood/Plastics/Silicone/Fabric/metal...</dd>
+            <dd>Wood/Plastics/Silicone/Fabric/Metal...</dd>
           </div>
           <div>
             <dt>Design service</dt>

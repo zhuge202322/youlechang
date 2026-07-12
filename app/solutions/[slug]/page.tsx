@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Layers3, Leaf, Sparkles, Wrench } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,29 +23,6 @@ export async function generateMetadata({ params }: SolutionPageProps): Promise<M
     description: solution?.description,
   };
 }
-
-const features = [
-  {
-    icon: Leaf,
-    title: "Materials selected with care",
-    text: "Durable, easy-clean materials are selected for the traffic and operating needs of each venue.",
-  },
-  {
-    icon: Layers3,
-    title: "Layouts built around the space",
-    text: "Play zones, circulation and capacity are coordinated to make practical use of the available area.",
-  },
-  {
-    icon: Sparkles,
-    title: "Themes with a clear identity",
-    text: "Colors, graphics and play activities can be adapted to the story and audience of your project.",
-  },
-  {
-    icon: Wrench,
-    title: "Support through installation",
-    text: "Drawings, component labeling and practical guidance help the installation process move smoothly.",
-  },
-];
 
 export default async function SolutionPage({ params }: SolutionPageProps) {
   const { slug } = await params;
@@ -109,25 +85,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
         </div>
       </section>
 
-      <section className="section surface">
-        <div className="container">
-          <div className="section-heading center">
-            <span className="eyebrow">From concept to installation</span>
-            <h2>See how we manage details to bring pleasure to you</h2>
-          </div>
-          <div className="benefit-grid">
-            {features.map(({ icon: Icon, title, text }) => (
-              <article key={title}>
-                <Icon aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section container specs">
+      <section className="section container specs detail-specs">
         <div>
           <span className="eyebrow">Technical overview</span>
           <h2>Check the details</h2>
@@ -151,7 +109,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
           </div>
           <div>
             <dt>Raw Material</dt>
-            <dd>Wood/Plastics/Silicone/Fabric/metal...</dd>
+            <dd>Wood/Plastics/Silicone/Fabric/Metal...</dd>
           </div>
           <div>
             <dt>Design service</dt>
