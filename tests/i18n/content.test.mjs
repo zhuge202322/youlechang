@@ -40,9 +40,28 @@ function flattenMessages(value, prefix = "") {
 }
 
 function messagePlaceholders(message) {
-  return [...message.matchAll(/\{([a-zA-Z][a-zA-Z0-9]*)(?=\s*[,}])/g)]
-    .map((match) => match[1])
-    .sort();
+  const placeholders = [];
+
+  for (let index = 0; index < message.length; index += 1) {
+    if (message[index] !== "{") continue;
+
+    let depth = 1;
+    let end = index + 1;
+    while (end < message.length && depth > 0) {
+      if (message[end] === "{") depth += 1;
+      if (message[end] === "}") depth -= 1;
+      end += 1;
+    }
+
+    const expression = message.slice(index + 1, end - 1);
+    const [name, format = "argument"] = expression.split(",", 2).map((part) => part.trim());
+    if (/^[a-zA-Z][a-zA-Z0-9]*$/.test(name)) {
+      placeholders.push(`${name}:${format.split(/\s/, 1)[0] || "argument"}`);
+    }
+    index = end - 1;
+  }
+
+  return placeholders.sort();
 }
 
 function assertNonEmptyString(value, path) {
@@ -266,16 +285,22 @@ test("every locale has complete content and matching message keys", async () => 
       }
     });
     content.projects.forEach((project, index) => {
+      assertNonEmptyString(project.city, `${locale} project ${project.id}.city`);
       for (const field of ["country", "type"]) {
         assertNonEmptyString(project[field], `${locale} project ${project.id}.${field}`);
         assert.notEqual(project[field], english.projects[index][field], `${locale} project ${project.id}.${field}`);
       }
     });
     content.articles.forEach((article, index) => {
-      assert.notEqual(article.title, english.articles[index].title, `${locale} article title ${article.slug}`);
-      assert.notEqual(article.intro, english.articles[index].intro, `${locale} article intro ${article.slug}`);
+      const englishArticle = english.articles[index];
+      for (const field of ["title", "category", "readTime", "excerpt", "heroAlt", "intro"]) {
+        assertNonEmptyString(article[field], `${locale} article ${article.slug}.${field}`);
+        assert.notEqual(article[field], englishArticle[field], `${locale} article ${article.slug}.${field}`);
+      }
+      assert.equal(article.sections.length, englishArticle.sections.length, `${locale} section count ${article.slug}`);
       article.sections.forEach((section, sectionIndex) => {
-        const englishSection = english.articles[index].sections[sectionIndex];
+        const englishSection = englishArticle.sections[sectionIndex];
+        assertNonEmptyString(section.heading, `${locale} article heading ${article.slug}:${sectionIndex}`);
         assert.notEqual(
           section.heading,
           englishSection.heading,
