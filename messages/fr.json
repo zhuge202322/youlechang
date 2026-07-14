@@ -157,7 +157,7 @@
       "imageAlt": "Projet d’aire de jeux SafeFun achevé",
       "eyebrow": "De l’idée à la réalité",
       "title": "Un service complet, du concept à la livraison",
-      "text": "Nous écoutons avant d’agir. Traduire vos objectifs dans la bonne orientation de projet est notre priorité.",
+      "text": "Nous commençons par vous écouter. Transformer vos objectifs en une orientation de projet pertinente est notre priorité.",
       "discover": {
         "title": "Découverte",
         "text": "Nous étudions votre espace, votre marché, votre budget et vos objectifs d’exploitation."
@@ -188,7 +188,7 @@
     },
     "story": {
       "eyebrow": "Notre histoire",
-      "title": "L’essentiel est d’écouter avec attention",
+      "title": "Prendre soin de chaque projet et rester à l’écoute",
       "lead": "Depuis plus de vingt ans, notre équipe a appris ce dont les exploitants ont besoin et ce qui donne envie aux enfants de revenir : des jeux inventifs, une qualité fiable et un partenaire réactif.",
       "text": "Nos créations ont été adoptées par des clients du monde entier, qui apprécient leur caractère innovant, leur durabilité et leurs expériences de jeu captivantes. Du concept à la livraison, nous bâtissons des partenariats durables grâce à un service fiable et à une passion sincère pour nos réalisations."
     },
@@ -211,7 +211,7 @@
     "factory": {
       "imageAlt": "Fabrication de précision d’un composant d’aire de jeux",
       "eyebrow": "Culture de la fabrication",
-      "title": "Un savoir-faire au service des jeux commerciaux quotidiens",
+      "title": "Un savoir-faire conçu pour un usage commercial quotidien",
       "text": "Un bon équipement de jeu doit être performant jour après jour. Notre équipe associe fabrication qualifiée, assemblage soigné et contrôles pratiques pour créer des systèmes prêts à répondre aux exigences des environnements commerciaux.",
       "coordination": "Coordination de projet directe avec l’usine",
       "customization": "Couleurs, thèmes et agencements personnalisés",
@@ -225,7 +225,7 @@
     },
     "eyebrow": "Catalogue de produits",
     "title": "Des systèmes de jeux pour chaque espace, thème et objectif d’activité",
-    "text": "Nous fournissons des équipements qui contribuent au développement physique, social et imaginatif des enfants.",
+    "text": "Nous proposons des équipements de jeux qui favorisent le développement physique, social et créatif des enfants.",
     "loading": "Chargement des produits…"
   },
   "productCatalog": {
@@ -275,7 +275,7 @@
       }
     },
     "highlightsTitle": "Points forts du produit",
-    "highlightsDescription": "{description} Les dimensions, les couleurs et la combinaison finales peuvent être adaptées à votre projet.",
+    "highlightsDescription": "{description} Les dimensions, les couleurs et la configuration peuvent être adaptées à votre projet.",
     "customSize": "Dimensions sur mesure",
     "flexibleStyle": "Style modulable",
     "exportReady": "Prêt à l’exportation",
@@ -418,7 +418,7 @@
       "answer": "Oui. Notre équipe peut adapter les couleurs, les activités, les graphismes et l’agencement général à votre établissement, à votre public et à l’identité de votre marque."
     },
     "delivery": {
-      "question": "Assurez-vous les livraisons internationales ?",
+      "question": "Proposez-vous la livraison internationale ?",
       "answer": "Oui. Nous préparons l’emballage et les documents d’exportation, coordonnons les besoins de transport et fournissons les plans ainsi que les conseils d’installation."
     }
   },
@@ -435,7 +435,7 @@
     "ariaLabel": "Capacités de SafeFun en matière de projets",
     "experienceValue": "20+ ans",
     "experienceLabel": "Expérience des aires de jeux commerciales",
-    "factoryValue": "Direct usine",
+    "factoryValue": "En direct de l’usine",
     "factoryLabel": "Équipe de conception et de fabrication",
     "fitValue": "Sur mesure",
     "fitLabel": "Agencements, couleurs et thèmes personnalisés",

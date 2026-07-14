@@ -28,6 +28,23 @@ function flattenMessageKeys(value, prefix = "") {
   });
 }
 
+function flattenMessages(value, prefix = "") {
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, child]) => {
+      const path = prefix ? `${prefix}.${key}` : key;
+      return typeof child === "string"
+        ? [[path, child]]
+        : Object.entries(flattenMessages(child, path));
+    }),
+  );
+}
+
+function messagePlaceholders(message) {
+  return [...message.matchAll(/\{([a-zA-Z][a-zA-Z0-9]*)(?=\s*[,}])/g)]
+    .map((match) => match[1])
+    .sort();
+}
+
 function assertNonEmptyString(value, path) {
   assert.equal(typeof value, "string", `${path} must be a string`);
   assert.notEqual(value.trim(), "", `${path} must not be empty`);
@@ -209,7 +226,8 @@ test("English messages cover every current page and shared component", async () 
 test("every locale has complete content and matching message keys", async () => {
   const english = getContent("en");
   const englishMessages = await loadMessages("en");
-  const englishMessageKeys = flattenMessageKeys(englishMessages).sort();
+  const englishMessageMap = flattenMessages(englishMessages);
+  const englishMessageKeys = Object.keys(englishMessageMap).sort();
 
   for (const locale of locales.filter((value) => value !== "en")) {
     const content = getContent(locale);
@@ -221,24 +239,58 @@ test("every locale has complete content and matching message keys", async () => 
     assert.deepEqual(content.articles.map(({ slug }) => slug), english.articles.map(({ slug }) => slug));
     assert.deepEqual(flattenMessageKeys(messages).sort(), englishMessageKeys, `${locale} message keys`);
     visitMessageLeaves(messages, `messages.${locale}`);
+    const messageMap = flattenMessages(messages);
+    for (const key of englishMessageKeys) {
+      assert.deepEqual(
+        messagePlaceholders(messageMap[key]),
+        messagePlaceholders(englishMessageMap[key]),
+        `${locale} ICU placeholders for ${key}`,
+      );
+    }
+
+    content.productCategories.forEach((category, index) => {
+      assertNonEmptyString(category.label, `${locale} productCategories[${index}].label`);
+      assert.notEqual(category.label, english.productCategories[index].label, `${locale} category ${category.id}`);
+    });
 
     content.products.forEach((product, index) => {
-      assert.notEqual(product.name, english.products[index].name, `${locale} product name ${product.slug}`);
-      assert.notEqual(product.description, english.products[index].description, `${locale} product description ${product.slug}`);
+      for (const field of ["name", "category", "age", "venue", "size", "description"]) {
+        assertNonEmptyString(product[field], `${locale} product ${product.slug}.${field}`);
+        assert.notEqual(product[field], english.products[index][field], `${locale} product ${product.slug}.${field}`);
+      }
     });
     content.solutions.forEach((solution, index) => {
-      assert.notEqual(solution.name, english.solutions[index].name, `${locale} solution name ${solution.slug}`);
-      assert.notEqual(solution.description, english.solutions[index].description, `${locale} solution description ${solution.slug}`);
+      for (const field of ["name", "category", "age", "venue", "size", "description"]) {
+        assertNonEmptyString(solution[field], `${locale} solution ${solution.slug}.${field}`);
+        assert.notEqual(solution[field], english.solutions[index][field], `${locale} solution ${solution.slug}.${field}`);
+      }
+    });
+    content.projects.forEach((project, index) => {
+      for (const field of ["country", "type"]) {
+        assertNonEmptyString(project[field], `${locale} project ${project.id}.${field}`);
+        assert.notEqual(project[field], english.projects[index][field], `${locale} project ${project.id}.${field}`);
+      }
     });
     content.articles.forEach((article, index) => {
       assert.notEqual(article.title, english.articles[index].title, `${locale} article title ${article.slug}`);
       assert.notEqual(article.intro, english.articles[index].intro, `${locale} article intro ${article.slug}`);
       article.sections.forEach((section, sectionIndex) => {
+        const englishSection = english.articles[index].sections[sectionIndex];
         assert.notEqual(
           section.heading,
-          english.articles[index].sections[sectionIndex].heading,
+          englishSection.heading,
           `${locale} article section ${article.slug}:${sectionIndex}`,
         );
+        assert.equal(section.paragraphs.length, englishSection.paragraphs.length, `${locale} paragraph count ${article.slug}:${sectionIndex}`);
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          assertNonEmptyString(paragraph, `${locale} paragraph ${article.slug}:${sectionIndex}:${paragraphIndex}`);
+          assert.notEqual(paragraph, englishSection.paragraphs[paragraphIndex], `${locale} paragraph ${article.slug}:${sectionIndex}:${paragraphIndex}`);
+        });
+        assert.equal(section.bullets?.length ?? 0, englishSection.bullets?.length ?? 0, `${locale} bullet count ${article.slug}:${sectionIndex}`);
+        section.bullets?.forEach((bullet, bulletIndex) => {
+          assertNonEmptyString(bullet, `${locale} bullet ${article.slug}:${sectionIndex}:${bulletIndex}`);
+          assert.notEqual(bullet, englishSection.bullets[bulletIndex], `${locale} bullet ${article.slug}:${sectionIndex}:${bulletIndex}`);
+        });
       });
     });
   }

@@ -30,7 +30,7 @@ const productContent = {
     description: "Un trampoline rond fermé qui permet de rebondir de manière maîtrisée dans les espaces de loisirs familiaux compacts.",
   },
   "flower-jumping-platform": {
-    name: "Plateforme de saut fleur",
+    name: "Plateforme de saut en forme de fleur",
     category: "Saut",
     age: "À partir de 3 ans",
     venue: "Centre d’activités pour enfants",
@@ -86,7 +86,7 @@ const productContent = {
     description: "Un cylindre transparent à faire rouler ou à traverser à quatre pattes, qui favorise le repérage dans l’espace et la coordination.",
   },
   "inflatable-crawl-tunnel": {
-    name: "Tunnel gonflable à quatre pattes",
+    name: "Tunnel de motricité gonflable",
     category: "Parcours au sol",
     age: "À partir de 3 ans",
     venue: "Espace événementiel et centre de jeux souples",
@@ -102,7 +102,7 @@ const productContent = {
     description: "Une balançoire à deux places avec sièges enveloppants, conçue pour un mouvement confortable et répétitif.",
   },
   "tire-swing": {
-    name: "Balançoire pneu",
+    name: "Balançoire en forme de pneu",
     category: "Balancement",
     age: "À partir de 3 ans",
     venue: "Parc d’aventure et centre d’activités",
@@ -110,7 +110,7 @@ const productContent = {
     description: "Une balançoire suspendue en forme de pneu qui introduit équilibre dynamique et jeu collectif dans les aménagements compacts.",
   },
   "unicorn-rocking-rider": {
-    name: "Animal à bascule licorne",
+    name: "Licorne à bascule",
     category: "Balancement",
     age: "À partir de 3 ans",
     venue: "Espace petite enfance et aire de jeux en magasin",
@@ -142,7 +142,7 @@ const productContent = {
     description: "Un toboggan à deux pistes qui permet de jouer côte à côte et fluidifie les déplacements dans les espaces très fréquentés.",
   },
   "soft-play-slide-set": {
-    name: "Ensemble de toboggan souple",
+    name: "Ensemble de jeu souple avec toboggan",
     category: "Glisse",
     age: "À partir de 3 ans",
     venue: "Espace petite enfance et zone de jeux souples",
@@ -417,7 +417,7 @@ const articleContent = {
       {
         heading: "Coordonnez la conception technique",
         paragraphs: [
-          "La coordination détaillée permet d’intégrer les équipements de jeux au bâtiment. Les charges structurelles, la stratégie incendie, les évacuations d’urgence, l’éclairage, la ventilation, les extincteurs automatiques, l’alimentation électrique, les revêtements de sol et le traitement acoustique doivent être étudiés comme un seul système. Le concepteur du site, le fournisseur des équipements, les bureaux d’études et l’équipe locale chargée des autorisations ont besoin de plans à jour et d’une procédure claire pour résoudre les conflits.",
+          "La coordination détaillée permet d’intégrer les équipements de jeux au bâtiment. Les charges structurelles, la stratégie incendie, les évacuations d’urgence, l’éclairage, la ventilation, les systèmes de sprinklers, l’alimentation électrique, les revêtements de sol et le traitement acoustique doivent être étudiés comme un seul système. Le concepteur du site, le fournisseur des équipements, les bureaux d’études et l’équipe locale chargée des autorisations ont besoin de plans à jour et d’une procédure claire pour résoudre les conflits.",
           "Ne figez les dimensions critiques qu’après avoir vérifié les relevés du site et les interfaces techniques. Un processus d’approbation rigoureux protège à la fois l’intention de conception et le calendrier d’installation.",
         ],
       },
