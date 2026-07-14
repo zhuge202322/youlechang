@@ -1,1 +1,445 @@
-{}
+{
+  "root": {
+    "metadata": {
+      "defaultTitle": "SafeFun | Fabricant d’aires de jeux couvertes",
+      "titleTemplate": "{title} | SafeFun",
+      "description": "SafeFun conçoit et fabrique des équipements d’aires de jeux couvertes sûrs et créatifs pour les établissements commerciaux du monde entier."
+    },
+    "skipToContent": "Aller au contenu",
+    "brandHomeAria": "Accueil SafeFun",
+    "logoAlt": "SafeFun"
+  },
+  "common": {
+    "safetyFocused": "La sécurité avant tout",
+    "requestTailoredQuote": "Demander un devis personnalisé",
+    "moreWaysToPlay": "Encore plus de façons de jouer",
+    "technicalOverview": "Aperçu technique",
+    "checkDetails": "Consulter les détails",
+    "loading": "Chargement…",
+    "notFound": "Le contenu demandé est introuvable.",
+    "specifications": {
+      "recommendedVenue": "Établissement recommandé",
+      "ageRange": "Tranche d’âge",
+      "ageRangeValue": "À partir de 3 ans",
+      "scale": "Dimensions",
+      "structure": "Structure",
+      "structureValue": "Structure robuste avec finitions de protection souples",
+      "rawMaterials": "Matières premières",
+      "rawMaterialsValue": "Bois, plastique, silicone, tissu et métal",
+      "designService": "Service de conception",
+      "designServiceValue": "Agencement et thème personnalisés disponibles",
+      "installation": "Installation",
+      "installationValue": "Plans et assistance à distance inclus"
+    }
+  },
+  "header": {
+    "navigationAria": "Navigation principale",
+    "home": "Accueil",
+    "products": "Produits",
+    "solutions": "Solutions",
+    "projects": "Projets",
+    "blog": "Blog",
+    "about": "À propos",
+    "startProject": "Démarrer un projet",
+    "getQuote": "Obtenir un devis",
+    "toggleMenuAria": "Ouvrir ou fermer le menu"
+  },
+  "languageSelector": {
+    "selectAria": "Sélectionner la langue",
+    "chooseLanguage": "Choisissez une langue",
+    "codes": {
+      "en": "EN",
+      "fr": "FR",
+      "es": "ES",
+      "ru": "RU"
+    },
+    "names": {
+      "en": "English",
+      "fr": "Français",
+      "es": "Español",
+      "ru": "Русский"
+    }
+  },
+  "footer": {
+    "description": "Grâce à une usine bien établie et à une équipe de conception expérimentée, SafeFun donne vie à l’aire de jeux que vous imaginez.",
+    "exploreHeading": "Découvrir",
+    "solutionsHeading": "Solutions",
+    "contactHeading": "Contact",
+    "productsLink": "Produits",
+    "solutionsLink": "Solutions",
+    "projectsLink": "Projets internationaux",
+    "blogLink": "Blog",
+    "aboutLink": "À propos de SafeFun",
+    "addressShort": "Wenzhou, Zhejiang, Chine",
+    "copyright": "© {year} SafeFun Amusement Equipment. Tous droits réservés.",
+    "talkToUs": "Contactez-nous"
+  },
+  "heroCarousel": {
+    "ariaLabel": "Projets d’aires de jeux SafeFun à la une",
+    "roleDescription": "carrousel",
+    "pill": "Nous construisons tout ce que l’imagination permet",
+    "titleLineOne": "Amusez-vous tout en",
+    "titleAccent": "restant en sécurité",
+    "description": "Nous fabriquons des équipements de loisirs et concevons des solutions complètes pour les fêtes et les parcs. Nous donnons vie aux idées créatives.",
+    "exploreSolutions": "Découvrir les solutions",
+    "startProject": "Démarrer votre projet",
+    "previousAria": "Afficher la diapositive précédente",
+    "previousTitle": "Diapositive précédente",
+    "dotsAria": "Choisir une diapositive principale",
+    "showSlideAria": "Afficher la diapositive {index} sur {total}",
+    "slideTitle": "Diapositive {index}",
+    "nextAria": "Afficher la diapositive suivante",
+    "nextTitle": "Diapositive suivante",
+    "proof": {
+      "experienceValue": "20+",
+      "experienceLabel": "Années d’expérience",
+      "supportValue": "Réactif",
+      "supportLabel": "Accompagnement de projet",
+      "serviceValue": "Professionnel",
+      "serviceLabel": "Service"
+    }
+  },
+  "home": {
+    "venues": {
+      "family": {
+        "title": "Loisirs en famille",
+        "text": "Des activités équilibrées qui donnent envie aux familles de revenir."
+      },
+      "retail": {
+        "title": "Centres commerciaux et commerces",
+        "text": "Des attractions compactes qui prolongent le temps passé sur place."
+      },
+      "resorts": {
+        "title": "Complexes de vacances et parcs",
+        "text": "Des espaces de jeux emblématiques façonnés autour de l’expérience de vos visiteurs."
+      },
+      "schools": {
+        "title": "Écoles et clubs",
+        "text": "Des espaces actifs adaptés à chaque âge pour apprendre par le mouvement."
+      }
+    },
+    "promise": {
+      "eyebrow": "Ce que nous pouvons vous promettre",
+      "title": "Un partenaire fiable pour des aires de jeux inoubliables",
+      "description": "Grâce à une usine bien établie et à une équipe de conception expérimentée, SafeFun écoute attentivement vos besoins et les transforme en une orientation de projet concrète.",
+      "service": {
+        "title": "Service réactif",
+        "text": "Notre réactivité avant et après la vente est l’un de nos principaux atouts. Nous vous écoutons attentivement et formulons des recommandations concrètes."
+      },
+      "pricing": {
+        "title": "Solutions économiques",
+        "text": "Des prix directs d’usine, sans frais d’intermédiaire."
+      },
+      "quality": {
+        "title": "Qualité durable",
+        "text": "Des matériaux robustes et des contrôles rigoureux en usine garantissent chaque commande, avec une garantie pratique à l’appui."
+      },
+      "design": {
+        "title": "Conception flexible",
+        "text": "Les styles, les dimensions et les fonctions peuvent être personnalisés selon vos attentes. Vos remarques et retours sont précieux tout au long du processus."
+      },
+      "logistics": {
+        "title": "Logistique complète",
+        "text": "La livraison de porte à porte est disponible, mais nous pouvons aussi nous coordonner avec le transporteur de votre choix."
+      }
+    },
+    "solutions": {
+      "eyebrow": "Parcs à thème",
+      "title": "Des solutions complètes d’aires de jeux adaptées à chaque établissement",
+      "text": "Des solutions sur mesure combinent plusieurs systèmes de jeux pour les espaces intérieurs et extérieurs.",
+      "viewAll": "Voir toutes les solutions"
+    },
+    "venueBand": {
+      "eyebrow": "Conçu pour les professionnels",
+      "title": "Des solutions pensées pour le fonctionnement de votre établissement"
+    },
+    "process": {
+      "imageAlt": "Projet d’aire de jeux SafeFun achevé",
+      "eyebrow": "De l’idée à la réalité",
+      "title": "Un service complet, du concept à la livraison",
+      "text": "Nous écoutons avant d’agir. Traduire vos objectifs dans la bonne orientation de projet est notre priorité.",
+      "discover": {
+        "title": "Découverte",
+        "text": "Nous étudions votre espace, votre marché, votre budget et vos objectifs d’exploitation."
+      },
+      "design": {
+        "title": "Conception",
+        "text": "Notre équipe élabore un agencement, un thème et un parcours de jeux sur mesure."
+      },
+      "manufacture": {
+        "title": "Fabrication",
+        "text": "Des spécialistes expérimentés fabriquent et contrôlent chaque système."
+      },
+      "deliver": {
+        "title": "Livraison",
+        "text": "Nous coordonnons l’emballage, le transport et l’assistance à l’installation."
+      }
+    }
+  },
+  "about": {
+    "metadataTitle": "À propos de SafeFun",
+    "hero": {
+      "eyebrow": "À propos de SafeFun",
+      "title": "Du plaisir durable, avec la sécurité au cœur de chaque projet",
+      "text": "SafeFun est un fabricant spécialisé d’équipements de loisirs basé à Wenzhou, qui associe créativité et sécurité pour apporter joie et apprentissage aux enfants du monde entier.",
+      "imageAlt": "Capacités de production de SafeFun",
+      "statValue": "20+",
+      "statLabel": "Années d’expérience dans le secteur"
+    },
+    "story": {
+      "eyebrow": "Notre histoire",
+      "title": "L’essentiel est d’écouter avec attention",
+      "lead": "Depuis plus de vingt ans, notre équipe a appris ce dont les exploitants ont besoin et ce qui donne envie aux enfants de revenir : des jeux inventifs, une qualité fiable et un partenaire réactif.",
+      "text": "Nos créations ont été adoptées par des clients du monde entier, qui apprécient leur caractère innovant, leur durabilité et leurs expériences de jeu captivantes. Du concept à la livraison, nous bâtissons des partenariats durables grâce à un service fiable et à une passion sincère pour nos réalisations."
+    },
+    "values": {
+      "eyebrow": "Ce qui nous guide",
+      "title": "Nos principes essentiels",
+      "curious": {
+        "title": "Rester curieux",
+        "text": "Des idées nouvelles inspirées de la manière dont les enfants explorent, bougent et apprennent."
+      },
+      "responsible": {
+        "title": "Toujours agir de façon responsable",
+        "text": "Une ingénierie concrète et une fabrication soignée au service d’une utilisation durable."
+      },
+      "service": {
+        "title": "Être à votre service",
+        "text": "Nous écoutons, prenons soin de chaque projet et communiquons clairement du début à la fin."
+      }
+    },
+    "factory": {
+      "imageAlt": "Fabrication de précision d’un composant d’aire de jeux",
+      "eyebrow": "Culture de la fabrication",
+      "title": "Un savoir-faire au service des jeux commerciaux quotidiens",
+      "text": "Un bon équipement de jeu doit être performant jour après jour. Notre équipe associe fabrication qualifiée, assemblage soigné et contrôles pratiques pour créer des systèmes prêts à répondre aux exigences des environnements commerciaux.",
+      "coordination": "Coordination de projet directe avec l’usine",
+      "customization": "Couleurs, thèmes et agencements personnalisés",
+      "export": "Emballage et documentation d’exportation clairs"
+    }
+  },
+  "products": {
+    "metadata": {
+      "title": "Produits pour aires de jeux",
+      "description": "Découvrez les solutions SafeFun de jeux souples, gonflables et sportifs, ainsi que nos solutions couvertes, aquatiques et extérieures."
+    },
+    "eyebrow": "Catalogue de produits",
+    "title": "Des systèmes de jeux pour chaque espace, thème et objectif d’activité",
+    "text": "Nous fournissons des équipements qui contribuent au développement physique, social et imaginatif des enfants.",
+    "loading": "Chargement des produits…"
+  },
+  "productCatalog": {
+    "allCategories": "Toutes",
+    "searchLabel": "Rechercher des produits",
+    "searchPlaceholder": "Rechercher par nom ou code produit",
+    "clearSearchAria": "Effacer la recherche",
+    "filterByCategory": "Filtrer par catégorie",
+    "results": "{count, plural, =0 {Aucun système trouvé} one {# système trouvé} other {# systèmes trouvés}}",
+    "noResultsTitle": "Aucun produit trouvé",
+    "noResultsText": "Essayez un autre mot-clé ou une autre catégorie."
+  },
+  "productCard": {
+    "imageAlt": "{name}",
+    "badge": "La sécurité avant tout",
+    "openAria": "Afficher les détails du produit {name}",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "productGallery": {
+    "imageAlt": "{name}, vue {index}",
+    "badge": "La sécurité avant tout",
+    "showViewAria": "Afficher la vue {index} de {name}"
+  },
+  "productDetail": {
+    "metadataFallbackTitle": "Produit",
+    "facts": {
+      "sku": "Référence",
+      "ageRange": "Tranche d’âge",
+      "scale": "Dimensions"
+    },
+    "features": {
+      "materials": {
+        "title": "Des matériaux bien choisis",
+        "text": "Des matériaux durables et faciles à nettoyer sont sélectionnés pour les espaces de jeux commerciaux très fréquentés."
+      },
+      "dailyPlay": {
+        "title": "Conçu pour jouer au quotidien",
+        "text": "Des structures pratiques et des éléments de protection accompagnent une utilisation active et fréquente."
+      },
+      "combinations": {
+        "title": "Des combinaisons flexibles",
+        "text": "Les dimensions, les couleurs et les fonctions peuvent s’accorder à votre établissement et à votre public."
+      },
+      "installation": {
+        "title": "Assistance à l’installation",
+        "text": "Des plans clairs, l’identification des composants et des conseils pratiques simplifient le montage."
+      }
+    },
+    "highlightsTitle": "Points forts du produit",
+    "highlightsDescription": "{description} Les dimensions, les couleurs et la combinaison finales peuvent être adaptées à votre projet.",
+    "customSize": "Dimensions sur mesure",
+    "flexibleStyle": "Style modulable",
+    "exportReady": "Prêt à l’exportation",
+    "standardEyebrow": "La norme SafeFun",
+    "standardTitle": "Découvrez comment nous soignons les détails qui rendent le jeu agréable",
+    "specificationsText": "Les spécifications finales sont confirmées après étude de votre établissement et des exigences locales.",
+    "relatedEyebrow": "Vous aimerez peut-être aussi"
+  },
+  "solutions": {
+    "metadata": {
+      "title": "Solutions d’aires de jeux personnalisées",
+      "description": "Découvrez les solutions d’aires de jeux SafeFun sur mesure pour les établissements intérieurs et extérieurs."
+    },
+    "eyebrow": "Parcs à thème",
+    "title": "Des solutions complètes d’aires de jeux adaptées à chaque établissement",
+    "text": "Des solutions sur mesure combinent plusieurs systèmes de jeux pour les espaces intérieurs et extérieurs."
+  },
+  "solutionCard": {
+    "exploreAria": "Découvrir {name}",
+    "imageAlt": "Solution d’aire de jeux {name}",
+    "badge": "Solution sur mesure",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "solutionDetail": {
+    "metadataFallbackTitle": "Solution d’aire de jeux",
+    "imageAlt": "Solution d’aire de jeux personnalisée {name}",
+    "facts": {
+      "solutionCode": "Solution",
+      "ageRange": "Tranche d’âge",
+      "scale": "Dimensions"
+    },
+    "highlightsTitle": "Points forts de la solution",
+    "highlightsDescription": "{description} L’agencement, les activités de jeu et le thème visuel peuvent être adaptés à votre établissement et à vos objectifs commerciaux.",
+    "customLayout": "Agencement sur mesure",
+    "themeDesign": "Conception thématique",
+    "installationSupport": "Assistance à l’installation",
+    "specificationsText": "Les spécifications finales sont confirmées après étude de votre établissement, de votre public cible et des exigences locales.",
+    "relatedEyebrow": "Découvrir d’autres solutions"
+  },
+  "projects": {
+    "metadataTitle": "Projets internationaux d’aires de jeux",
+    "eyebrow": "Réalisations réussies",
+    "title": "Des projets d’aires de jeux qui réjouissent les communautés du monde entier",
+    "text": "Nos équipements sont destinés aux centres commerciaux, complexes de vacances, écoles, parcs et autres établissements professionnels.",
+    "experienceValue": "20+",
+    "experienceLabel": "Années d’expérience",
+    "supportValue": "International",
+    "supportLabel": "Accompagnement de projet",
+    "globeCity": "Wenzhou",
+    "globeLineOne": "Conçu ici.",
+    "globeLineTwo": "Apprécié partout.",
+    "imageAlt": "Projet SafeFun de type {type} à {city}",
+    "areaLabel": "Surface",
+    "serviceLabel": "Service",
+    "serviceValue": "Conception et fourniture",
+    "buildSimilar": "Réaliser un projet similaire"
+  },
+  "blog": {
+    "metadata": {
+      "title": "Conseils sur les aires de jeux",
+      "description": "Des idées concrètes pour planifier, concevoir et exploiter des aires de jeux inoubliables."
+    },
+    "eyebrow": "Blog SafeFun",
+    "title": "Des idées pour de meilleures aires de jeux",
+    "text": "Conseils de planification, inspiration pour la conception et recommandations d’exploitation concrètes de notre équipe spécialisée dans les équipements de loisirs.",
+    "readArticleAria": "Lire {title}",
+    "readArticle": "Lire l’article"
+  },
+  "article": {
+    "metadataNotFoundTitle": "Article introuvable",
+    "backToBlog": "Retour au blog",
+    "publishedDate": "Publié le {date}",
+    "readTime": "Temps de lecture : {readTime}"
+  },
+  "inquiry": {
+    "metadataTitle": "Demander un devis d’aire de jeux",
+    "heroEyebrow": "Construisons ensemble un lieu plein de joie",
+    "heroTitle": "Parlez-nous de votre projet d’aire de jeux.",
+    "heroText": "Partagez les détails de votre projet et construisons ensemble une aire de jeux sûre et inoubliable.",
+    "briefAria": "Informations qui nous aident à préparer votre proposition",
+    "briefEyebrow": "Pour une proposition pertinente",
+    "spaceTitle": "Caractéristiques de l’espace",
+    "spaceText": "Plan, dimensions ou surface disponible",
+    "audienceTitle": "Public et établissement",
+    "audienceText": "Âges visés et type d’activité",
+    "directionTitle": "Orientation du projet",
+    "directionText": "Objectif d’ouverture, thème et fourchette budgétaire",
+    "contactEyebrow": "Communication directe",
+    "contactTitle": "Contactez-nous",
+    "contactText": "Vous avez des questions avant de commencer ? Contactez directement notre équipe.",
+    "emailLabel": "Nous écrire",
+    "phoneLabel": "Appeler {name}",
+    "addressLabel": "Siège de SafeFun",
+    "nextEyebrow": "Les prochaines étapes",
+    "nextReview": "Nous examinons votre cahier des charges et précisons les priorités du projet.",
+    "nextDirection": "Notre équipe élabore l’agencement et la sélection d’équipements adaptés.",
+    "nextProposal": "Vous recevez une proposition personnalisée à examiner ensemble.",
+    "faqEyebrow": "Réponses utiles",
+    "faqTitle": "Avant de commencer",
+    "faqText": "Chaque projet est unique, mais voici les questions qui nous sont le plus souvent posées."
+  },
+  "inquiryForm": {
+    "projectTypes": {
+      "indoor": "Aire de jeux couverte",
+      "trampoline": "Parc de trampolines",
+      "toddler": "Jeux pour tout-petits",
+      "ninja": "Parcours ninja"
+    },
+    "eyebrow": "Demande de projet",
+    "title": "Commencez par l’essentiel",
+    "requiredHint": "Les champs marqués d’un * sont obligatoires.",
+    "projectTypeLabel": "Que souhaitez-vous construire ? *",
+    "nameLabel": "Votre nom *",
+    "namePlaceholder": "Nom complet",
+    "companyLabel": "Entreprise",
+    "companyPlaceholder": "Nom de l’entreprise",
+    "emailLabel": "Adresse e-mail professionnelle *",
+    "emailPlaceholder": "name@company.com",
+    "phoneLabel": "Téléphone / WhatsApp",
+    "phonePlaceholder": "Indicatif du pays + numéro",
+    "countryLabel": "Pays de l’établissement *",
+    "countryPlaceholder": "p. ex. Australie",
+    "areaLabel": "Surface approximative",
+    "areaPlaceholder": "p. ex. 500 m²",
+    "visionLabel": "Parlez-nous de votre projet *",
+    "visionPlaceholder": "Type d’établissement, thème souhaité, date d’ouverture cible, fourchette budgétaire…",
+    "consent": "J’accepte que SafeFun me contacte au sujet de cette demande.",
+    "submit": "Envoyer les détails du projet",
+    "successTitle": "Merci de nous avoir contactés.",
+    "successText": "Les informations de votre projet sont prêtes. Veuillez également les envoyer par e-mail à {email} afin que notre équipe puisse vous recontacter.",
+    "sendAnother": "Envoyer une autre demande"
+  },
+  "faq": {
+    "timeline": {
+      "question": "Combien de temps faut-il pour réaliser un projet sur mesure ?",
+      "answer": "Le délai dépend des dimensions, de la complexité et de la destination d’expédition. Lorsque nous connaîtrons votre espace et le périmètre du projet, nous vous fournirons un calendrier réaliste."
+    },
+    "customization": {
+      "question": "Pouvez-vous personnaliser le thème et l’agencement ?",
+      "answer": "Oui. Notre équipe peut adapter les couleurs, les activités, les graphismes et l’agencement général à votre établissement, à votre public et à l’identité de votre marque."
+    },
+    "delivery": {
+      "question": "Assurez-vous les livraisons internationales ?",
+      "answer": "Oui. Nous préparons l’emballage et les documents d’exportation, coordonnons les besoins de transport et fournissons les plans ainsi que les conseils d’installation."
+    }
+  },
+  "cta": {
+    "eyebrow": "Obtenez ce que vous souhaitez",
+    "title": "Prêt à créer une aire de jeux inoubliable ?",
+    "description": "Présentez-nous votre espace, votre vision et la tranche d’âge ciblée. Nous vous répondrons dès que possible avec une orientation de conception complète et un devis.",
+    "consultation": "Conseils en amont du projet",
+    "concept": "Orientation conceptuelle sur mesure",
+    "export": "Coordination des exportations",
+    "button": "Planifier mon aire de jeux"
+  },
+  "trustStrip": {
+    "ariaLabel": "Capacités de SafeFun en matière de projets",
+    "experienceValue": "20+ ans",
+    "experienceLabel": "Expérience des aires de jeux commerciales",
+    "factoryValue": "Direct usine",
+    "factoryLabel": "Équipe de conception et de fabrication",
+    "fitValue": "Sur mesure",
+    "fitLabel": "Agencements, couleurs et thèmes personnalisés",
+    "supportValue": "Assistance internationale",
+    "supportLabel": "Emballage d’exportation et logistique"
+  }
+}
