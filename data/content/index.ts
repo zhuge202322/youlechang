@@ -19,9 +19,10 @@ type ContentSource = LocalizedContent<
 
 function resolveContent(content: ContentSource): ResolvedContent {
   return {
-    productCategories: productCategoryRecords.map(
-      ({ id }) => content.productCategories[id],
-    ),
+    productCategories: productCategoryRecords.map(({ id }) => ({
+      id,
+      label: content.productCategories[id],
+    })),
     products: productRecords.map((record) => ({
       ...record,
       ...content.products[record.slug],
@@ -33,7 +34,6 @@ function resolveContent(content: ContentSource): ResolvedContent {
     projects: projectRecords.map((record) => ({
       ...record,
       ...content.projects[record.id],
-      area: `${record.areaM2} m²`,
     })),
     articles: articleRecords.map((record) => ({
       ...record,

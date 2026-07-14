@@ -25,7 +25,7 @@ export default function ProjectsPage() {
     <section className="section container">
       <div className="projects-grid">{projects.map((project, index) => <article key={project.city} className={index === 0 ? "featured-project" : ""}>
         <div><Image src={project.image} alt={`${project.city} ${project.type}`} fill sizes={index === 0 ? "100vw" : "50vw"}/></div>
-        <section><span>{project.country}</span><h3>{project.city}</h3><p>{project.type}</p><dl><dt>Area</dt><dd>{project.area}</dd><dt>Service</dt><dd>Design & Supply</dd></dl><Link href="/inquiry">Build something similar <ArrowUpRight/></Link></section>
+        <section><span>{project.country}</span><h3>{project.city}</h3><p>{project.type}</p><dl><dt>Area</dt><dd>{project.areaM2} m²</dd><dt>Service</dt><dd>Design & Supply</dd></dl><Link href="/inquiry">Build something similar <ArrowUpRight/></Link></section>
       </article>)}</div>
     </section>
     <Cta/>

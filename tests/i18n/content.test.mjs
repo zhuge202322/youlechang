@@ -69,6 +69,14 @@ test("English content exposes complete, unique localized records", () => {
   assertUnique(content.projects.map(({ id }) => id), "project ids");
   assertUnique(content.articles.map(({ slug }) => slug), "article slugs");
 
+  assert.deepEqual(
+    content.productCategories.map(({ id }) => id),
+    ["jumping", "climbing", "crawling", "swinging", "falling", "ball-pool", "balance"],
+  );
+  content.productCategories.forEach(({ label }, index) =>
+    assertNonEmptyString(label, `productCategories[${index}].label`),
+  );
+
   for (const [collectionName, records] of [
     ["products", content.products],
     ["solutions", content.solutions],
@@ -92,7 +100,9 @@ test("English content exposes complete, unique localized records", () => {
       assertNonEmptyString(project[field], `projects[${index}].${field}`);
     }
     assertNonEmptyString(project.id, `projects[${index}].id`);
-    assertNonEmptyString(project.area, `projects[${index}].area`);
+    assert.equal(typeof project.areaM2, "number", `projects[${index}].areaM2`);
+    assert.ok(project.areaM2 > 0, `projects[${index}].areaM2 must be positive`);
+    assert.equal("area" in project, false, `projects[${index}] must not preformat area`);
     assertNonEmptyString(project.image, `projects[${index}].image`);
   }
 

@@ -32,9 +32,12 @@ export type ProjectContent = {
 };
 
 export type Project = ProjectRecord &
-  ProjectContent & {
-    area: string;
-  };
+  ProjectContent;
+
+export type ProductCategory = {
+  id: string;
+  label: string;
+};
 
 export type BlogSection = {
   heading: string;
@@ -75,7 +78,7 @@ export type LocalizedContent<
 };
 
 export type ResolvedContent = {
-  productCategories: string[];
+  productCategories: ProductCategory[];
   products: Product[];
   solutions: Solution[];
   projects: Project[];
