@@ -7,6 +7,7 @@ import { InquiryForm } from "@/components/inquiry-form";
 import { TrustStrip } from "@/components/trust-strip";
 import { contact } from "@/data/site";
 import { isLocale } from "@/i18n/config";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type InquiryPageProps = {
   params: Promise<{ locale: string }>;
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: InquiryPageProps): Promise<Me
   }
 
   const t = await getTranslations({ locale, namespace: "inquiry" });
-  return { title: t("metadataTitle") };
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/inquiry",
+    title: t("metadataTitle"),
+    description: t("heroText"),
+  });
 }
 
 export default async function InquiryPage({ params }: InquiryPageProps) {

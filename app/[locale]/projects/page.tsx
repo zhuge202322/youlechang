@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/data/site";
 import { isLocale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type ProjectsPageProps = {
   params: Promise<{ locale: string }>;
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }: ProjectsPageProps): Promise<M
   }
 
   const t = await getTranslations({ locale, namespace: "projects" });
-  return { title: t("metadataTitle") };
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/projects",
+    title: t("metadataTitle"),
+    description: t("text"),
+  });
 }
 
 export default async function ProjectsPage({ params }: ProjectsPageProps) {

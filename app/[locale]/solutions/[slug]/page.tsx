@@ -7,6 +7,7 @@ import { SolutionCard } from "@/components/solution-card";
 import { getSolutions } from "@/data/site";
 import { isLocale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type SolutionPageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -26,10 +27,12 @@ export async function generateMetadata({ params }: SolutionPageProps): Promise<M
   const solutions = getSolutions(locale);
   const solution = solutions.find((item) => item.slug === slug);
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: `/solutions/${slug}`,
     title: solution?.name ?? t("metadataFallbackTitle"),
     description: solution?.description,
-  };
+  });
 }
 
 export default async function SolutionPage({ params }: SolutionPageProps) {

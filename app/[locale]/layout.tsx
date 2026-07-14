@@ -5,6 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { isLocale, locales } from "@/i18n/config";
+import { buildAlternates, openGraphLocaleFor, siteUrl } from "@/lib/seo";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -24,13 +25,26 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   }
 
   const t = await getTranslations({ locale, namespace: "root" });
+  const title = t("metadata.defaultTitle");
+  const description = t("metadata.description");
 
   return {
+    metadataBase: siteUrl,
     title: {
-      default: t("metadata.defaultTitle"),
+      default: title,
       template: t("metadata.titleTemplate", { title: "%s" }),
     },
-    description: t("metadata.description"),
+    description,
+    alternates: buildAlternates("/", locale),
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      locale: openGraphLocaleFor(locale),
+      alternateLocale: locales
+        .filter((supportedLocale) => supportedLocale !== locale)
+        .map(openGraphLocaleFor),
+    },
   };
 }
 

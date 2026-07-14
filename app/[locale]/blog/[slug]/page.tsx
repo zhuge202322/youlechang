@@ -7,6 +7,7 @@ import { Cta } from "@/components/cta";
 import { getArticles, getArticleBySlug } from "@/data/blog";
 import { isLocale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type BlogArticlePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -29,16 +30,13 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
     return { title: t("metadataNotFoundTitle") };
   }
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: `/blog/${slug}`,
     title: article.title,
     description: article.excerpt,
-    openGraph: {
-      title: article.title,
-      description: article.excerpt,
-      type: "article",
-      publishedTime: article.publishedAt,
-    },
-  };
+    articlePublishedTime: article.publishedAt,
+  });
 }
 
 export default async function BlogArticlePage({ params }: BlogArticlePageProps) {

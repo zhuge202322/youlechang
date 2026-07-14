@@ -8,6 +8,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { getProducts } from "@/data/site";
 import { isLocale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type ProductPageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -27,10 +28,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const products = getProducts(locale);
   const product = products.find((item) => item.slug === slug);
 
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: `/products/${slug}`,
     title: product?.name ?? t("metadataFallbackTitle"),
     description: product?.description,
-  };
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {

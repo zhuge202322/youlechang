@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Cta } from "@/components/cta";
 import { isLocale } from "@/i18n/config";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 const factory = "/images/factory-exterior.webp";
 const cnc = "/images/factory-cnc.webp";
@@ -21,7 +22,12 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
   }
 
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("metadataTitle") };
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/about",
+    title: t("metadataTitle"),
+    description: t("hero.text"),
+  });
 }
 
 export default async function AboutPage({ params }: AboutPageProps) {

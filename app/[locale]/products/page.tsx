@@ -6,6 +6,7 @@ import { Cta } from "@/components/cta";
 import { ProductCatalog } from "@/components/product-catalog";
 import { getProductCategories, getProducts } from "@/data/site";
 import { isLocale } from "@/i18n/config";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type ProductsPageProps = {
   params: Promise<{ locale: string }>;
@@ -19,10 +20,12 @@ export async function generateMetadata({ params }: ProductsPageProps): Promise<M
   }
 
   const t = await getTranslations({ locale, namespace: "products" });
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/products",
     title: t("metadata.title"),
     description: t("metadata.description"),
-  };
+  });
 }
 
 export default async function ProductsPage({ params }: ProductsPageProps) {

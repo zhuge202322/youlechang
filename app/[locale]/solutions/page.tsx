@@ -5,6 +5,7 @@ import { Cta } from "@/components/cta";
 import { SolutionCard } from "@/components/solution-card";
 import { getSolutions } from "@/data/site";
 import { isLocale } from "@/i18n/config";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type SolutionsPageProps = {
   params: Promise<{ locale: string }>;
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: SolutionsPageProps): Promise<
   }
 
   const t = await getTranslations({ locale, namespace: "solutions" });
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/solutions",
     title: t("metadata.title"),
     description: t("metadata.description"),
-  };
+  });
 }
 
 export default async function SolutionsPage({ params }: SolutionsPageProps) {

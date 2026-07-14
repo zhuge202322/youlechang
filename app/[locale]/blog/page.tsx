@@ -7,6 +7,7 @@ import { Cta } from "@/components/cta";
 import { getArticles } from "@/data/blog";
 import { isLocale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { buildLocalizedMetadata } from "@/lib/seo";
 
 type BlogPageProps = {
   params: Promise<{ locale: string }>;
@@ -20,10 +21,12 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   }
 
   const t = await getTranslations({ locale, namespace: "blog" });
-  return {
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/blog",
     title: t("metadata.title"),
     description: t("metadata.description"),
-  };
+  });
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {
