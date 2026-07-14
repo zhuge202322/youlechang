@@ -1,31 +1,50 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Cta } from "@/components/cta";
 import { SolutionCard } from "@/components/solution-card";
-import { solutions } from "@/data/site";
+import { getSolutions } from "@/data/site";
+import { isLocale } from "@/i18n/config";
+import { Link } from "@/i18n/navigation";
 
 type SolutionPageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
-  return solutions.map((solution) => ({ slug: solution.slug }));
+  return getSolutions("en").map((solution) => ({ slug: solution.slug }));
 }
 
 export async function generateMetadata({ params }: SolutionPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const t = await getTranslations({ locale, namespace: "solutionDetail" });
+  const solutions = getSolutions(locale);
   const solution = solutions.find((item) => item.slug === slug);
 
   return {
-    title: solution?.name ?? "Playground Solution",
+    title: solution?.name ?? t("metadataFallbackTitle"),
     description: solution?.description,
   };
 }
 
 export default async function SolutionPage({ params }: SolutionPageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const [t, common] = await Promise.all([
+    getTranslations({ locale, namespace: "solutionDetail" }),
+    getTranslations({ locale, namespace: "common" }),
+  ]);
+  const solutions = getSolutions(locale);
   const solution = solutions.find((item) => item.slug === slug);
 
   if (!solution) {
@@ -42,7 +61,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
         <div className="gallery-main">
           <Image
             src={solution.image}
-            alt={`${solution.name} customized playground solution`}
+            alt={t("imageAlt", { name: solution.name })}
             fill
             priority
             quality={94}
@@ -55,69 +74,63 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
           <h1>{solution.name}</h1>
           <div className="detail-facts">
             <span>
-              <small>Solution</small>
+              <small>{t("facts.solutionCode")}</small>
               {solution.code}
             </span>
             <span>
-              <small>Age range</small>
-              3+ Years
+              <small>{t("facts.ageRange")}</small>
+              {solution.age}
             </span>
             <span>
-              <small>Scale</small>
+              <small>{t("facts.scale")}</small>
               {solution.size}
             </span>
           </div>
           <div className="highlight-box">
-            <h2>Solution highlights</h2>
-            <p>
-              {solution.description} The layout, play events and visual theme can be coordinated
-              around your venue and commercial goals.
-            </p>
+            <h2>{t("highlightsTitle")}</h2>
+            <p>{t("highlightsDescription", { description: solution.description })}</p>
             <div>
-              <span>Custom Layout</span>
-              <span>Theme Design</span>
-              <span>Installation Support</span>
+              <span>{t("customLayout")}</span>
+              <span>{t("themeDesign")}</span>
+              <span>{t("installationSupport")}</span>
             </div>
           </div>
           <Link className="button detail-quote" href="/inquiry">
-            Request a tailored quote
+            {common("requestTailoredQuote")}
           </Link>
         </div>
       </section>
 
       <section className="section container specs detail-specs">
         <div>
-          <span className="eyebrow">Technical overview</span>
-          <h2>Check the details</h2>
-          <p>
-            Final specifications are confirmed after we review your venue, target audience and
-            local requirements.
-          </p>
+          <span className="eyebrow">{common("technicalOverview")}</span>
+          <h2>{common("checkDetails")}</h2>
+          <p>{t("specificationsText")}</p>
         </div>
         <dl>
           <div>
-            <dt>Recommended venue</dt>
+            <dt>{common("specifications.recommendedVenue")}</dt>
             <dd>{solution.venue}</dd>
           </div>
           <div>
-            <dt>Age range</dt>
-            <dd>3+ Years</dd>
+            <dt>{common("specifications.ageRange")}</dt>
+            <dd>{solution.age}</dd>
           </div>
           <div>
-            <dt>Structure</dt>
-            <dd>Solid, Soft / Tough</dd>
+            <dt>{common("specifications.structure")}</dt>
+            <dd>{common("specifications.structureValue")}</dd>
           </div>
           <div>
-            <dt>Raw Material</dt>
-            <dd>Wood/Plastics/Silicone/Fabric/Metal...</dd>
+            <dt>{common("specifications.rawMaterials")}</dt>
+            <dd>{common("specifications.rawMaterialsValue")}</dd>
           </div>
           <div>
-            <dt>Design service</dt>
-            <dd>Custom layout and theme available</dd>
+            <dt>{common("specifications.designService")}</dt>
+            <dd>{common("specifications.designServiceValue")}</dd>
           </div>
           <div>
-            <dt>Installation</dt>
-            <dd>Drawings and remote guidance included</dd>
+            <dt>{common("specifications.installation")}</dt>
+            <dd>{common("specifications.installationValue")}</dd>
           </div>
         </dl>
       </section>
@@ -125,8 +138,8 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
       <section className="section container">
         <div className="section-row">
           <div className="section-heading">
-            <span className="eyebrow">Explore other solutions</span>
-            <h2>More ways to play</h2>
+            <span className="eyebrow">{t("relatedEyebrow")}</span>
+            <h2>{common("moreWaysToPlay")}</h2>
           </div>
         </div>
         <div className="product-grid">

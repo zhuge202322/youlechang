@@ -1,6 +1,38 @@
 "use client";
-import { CheckCircle2, Send } from "lucide-react";
-import { FormEvent, useState } from "react";
 
-const types=["Indoor Playground","Trampoline Park","Toddler Play","Ninja Course"];
-export function InquiryForm(){const [sent,setSent]=useState(false);function submit(e:FormEvent){e.preventDefault();setSent(true)}if(sent)return <div className="form-success"><CheckCircle2/><h2>Thank you for reaching out.</h2><p>Your project details are ready. Please also email them to <a href="mailto:Info@safefun.com.cn">Info@safefun.com.cn</a> so our team can follow up.</p><button className="button" onClick={()=>setSent(false)}>Send another inquiry</button></div>;return <form className="inquiry-form" onSubmit={submit}><div><span className="form-step">Project inquiry</span><h2>Start with the essentials</h2><p>Fields marked * are required.</p></div><fieldset><legend>What would you like to build? *</legend><div className="choice-grid">{types.map((type,i)=><label key={type}><input type="radio" name="projectType" value={type} defaultChecked={i===0}/><span>{type}</span></label>)}</div></fieldset><div className="field-row"><label>Your name *<input required name="name" autoComplete="name" placeholder="Full name"/></label><label>Company<input name="company" autoComplete="organization" placeholder="Company name"/></label></div><div className="field-row"><label>Work email *<input required type="email" name="email" autoComplete="email" placeholder="name@company.com"/></label><label>Phone / WhatsApp<input name="phone" autoComplete="tel" placeholder="Country code + number"/></label></div><div className="field-row"><label>Venue country *<input required name="country" placeholder="e.g. Australia"/></label><label>Approx. space<input name="area" placeholder="e.g. 500 m²"/></label></div><label>Tell us about your vision *<textarea required name="message" rows={5} placeholder="Venue type, preferred theme, target opening date, budget range…"/></label><label className="consent"><input required type="checkbox"/> <span>I agree that SafeFun may contact me about this inquiry.</span></label><button className="button submit-button" type="submit">Send Project Details <Send/></button></form>}
+import { CheckCircle2, Send } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { type FormEvent, useState } from "react";
+import { contact } from "@/data/site";
+
+const projectTypes = ["indoor", "trampoline", "toddler", "ninja"] as const;
+
+function linkedEmail(message: string, email: string) {
+  const emailIndex = message.indexOf(email);
+
+  if (emailIndex < 0) return message;
+
+  return <>
+    {message.slice(0, emailIndex)}
+    <a href={`mailto:${email}`}>{email}</a>
+    {message.slice(emailIndex + email.length)}
+  </>;
+}
+
+export function InquiryForm() {
+  const t = useTranslations("inquiryForm");
+  const [sent, setSent] = useState(false);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSent(true);
+  }
+
+  if (sent) {
+    const successMessage = t("successText", {email: contact.email});
+
+    return <div className="form-success"><CheckCircle2/><h2>{t("successTitle")}</h2><p>{linkedEmail(successMessage, contact.email)}</p><button className="button" type="button" onClick={()=>setSent(false)}>{t("sendAnother")}</button></div>;
+  }
+
+  return <form className="inquiry-form" onSubmit={submit}><div><span className="form-step">{t("eyebrow")}</span><h2>{t("title")}</h2><p>{t("requiredHint")}</p></div><fieldset><legend>{t("projectTypeLabel")}</legend><div className="choice-grid">{projectTypes.map((typeId,index)=><label key={typeId}><input id={`project-type-${typeId}`} type="radio" name="projectType" value={typeId} defaultChecked={index===0}/><span>{t(`projectTypes.${typeId}`)}</span></label>)}</div></fieldset><div className="field-row"><label>{t("nameLabel")}<input required name="name" autoComplete="name" placeholder={t("namePlaceholder")}/></label><label>{t("companyLabel")}<input name="company" autoComplete="organization" placeholder={t("companyPlaceholder")}/></label></div><div className="field-row"><label>{t("emailLabel")}<input required type="email" name="email" autoComplete="email" placeholder={t("emailPlaceholder")}/></label><label>{t("phoneLabel")}<input name="phone" autoComplete="tel" placeholder={t("phonePlaceholder")}/></label></div><div className="field-row"><label>{t("countryLabel")}<input required name="country" placeholder={t("countryPlaceholder")}/></label><label>{t("areaLabel")}<input name="area" placeholder={t("areaPlaceholder")}/></label></div><label>{t("visionLabel")}<textarea required name="message" rows={5} placeholder={t("visionPlaceholder")}/></label><label className="consent"><input required type="checkbox" name="consent"/> <span>{t("consent")}</span></label><button className="button submit-button" type="submit">{t("submit")} <Send/></button></form>;
+}

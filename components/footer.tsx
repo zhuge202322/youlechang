@@ -1,16 +1,23 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import Link from "next/link";
-import { contact, solutions } from "@/data/site";
+import { getLocale, getTranslations } from "next-intl/server";
+import { contact, getSolutions } from "@/data/site";
+import { defaultLocale, isLocale } from "@/i18n/config";
+import { Link } from "@/i18n/navigation";
 import { Logo } from "./logo";
 
-export function Footer() {
+export async function Footer() {
+  const requestedLocale = await getLocale();
+  const locale = isLocale(requestedLocale) ? requestedLocale : defaultLocale;
+  const t = await getTranslations("footer");
+  const solutions = getSolutions(locale);
+
   return <footer className="footer">
     <div className="footer-top container">
-      <div className="footer-brand"><Logo inverse/><p>With established factory and experienced design team, SafeFun brings your dreamed Wonder Land to you.</p></div>
-      <div><h3>Explore</h3><Link href="/products">Products</Link><Link href="/solutions">Solutions</Link><Link href="/projects">Global Projects</Link><Link href="/blog">Blog</Link><Link href="/about">About SafeFun</Link></div>
-      <div><h3>Solutions</h3>{solutions.map(solution=><Link key={solution.slug} href={`/solutions/${solution.slug}`}>{solution.name}</Link>)}</div>
-      <div><h3>Contact</h3><a href={`mailto:${contact.email}`}><Mail/> {contact.email}</a><a href={`tel:${contact.phone.replace(/\s/g,"")}`}><Phone/> {contact.phone}</a><p className="footer-address"><MapPin/> Wenzhou, Zhejiang, China</p></div>
+      <div className="footer-brand"><Logo inverse/><p>{t("description")}</p></div>
+      <div><h3>{t("exploreHeading")}</h3><Link href="/products">{t("productsLink")}</Link><Link href="/solutions">{t("solutionsLink")}</Link><Link href="/projects">{t("projectsLink")}</Link><Link href="/blog">{t("blogLink")}</Link><Link href="/about">{t("aboutLink")}</Link></div>
+      <div><h3>{t("solutionsHeading")}</h3>{solutions.map(solution=><Link key={solution.slug} href={`/solutions/${solution.slug}`}>{solution.name}</Link>)}</div>
+      <div><h3>{t("contactHeading")}</h3><a href={`mailto:${contact.email}`}><Mail/> {contact.email}</a><a href={`tel:${contact.phone.replace(/\s/g,"")}`}><Phone/> {contact.phone}</a><p className="footer-address"><MapPin/> {t("addressShort")}</p></div>
     </div>
-    <div className="footer-bottom container"><span>© {new Date().getFullYear()} SafeFun Amusement Equipment. All rights reserved.</span><Link href="/inquiry">Talk to us <ArrowUpRight/></Link></div>
+    <div className="footer-bottom container"><span>{t("copyright", {year: new Date().getFullYear()})}</span><Link href="/inquiry">{t("talkToUs")} <ArrowUpRight/></Link></div>
   </footer>;
 }

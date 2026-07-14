@@ -2,8 +2,9 @@
 
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Link } from "@/i18n/navigation";
 
 const slides = [
   "/images/hero-playground.webp",
@@ -15,6 +16,7 @@ const slides = [
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 export function HeroCarousel() {
+  const t = useTranslations("heroCarousel");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPointerPaused, setIsPointerPaused] = useState(false);
   const [isFocusPaused, setIsFocusPaused] = useState(false);
@@ -53,8 +55,8 @@ export function HeroCarousel() {
   return (
     <section
       className="hero"
-      aria-label="Featured SafeFun playground projects"
-      aria-roledescription="carousel"
+      aria-label={t("ariaLabel")}
+      aria-roledescription={t("roleDescription")}
       onPointerEnter={(event) => {
         if (event.pointerType !== "touch") setIsPointerPaused(true);
       }}
@@ -90,23 +92,20 @@ export function HeroCarousel() {
 
       <div className="hero-content container">
         <span className="hero-pill">
-          <Sparkles /> We build what imagination allows
+          <Sparkles /> {t("pill")}
         </span>
         <h1>
-          Enjoy Fun While
+          {t("titleLineOne")}
           <br />
-          <em>Stay Safe</em>
+          <em>{t("titleAccent")}</em>
         </h1>
-        <p>
-          We manufacture amusement equipment and design overall solutions for your parties and
-          parks. We&apos;ll make all creative thoughts come to true.
-        </p>
+        <p>{t("description")}</p>
         <div className="hero-actions">
           <Link className="button button-yellow" href="/solutions">
-            Explore Solutions <ArrowRight />
+            {t("exploreSolutions")} <ArrowRight />
           </Link>
           <Link className="button button-glass" href="/inquiry">
-            Start Your Project
+            {t("startProject")}
           </Link>
         </div>
       </div>
@@ -115,21 +114,21 @@ export function HeroCarousel() {
         <button
           className="hero-arrow prev"
           type="button"
-          aria-label="Show previous slide"
-          title="Previous slide"
+          aria-label={t("previousAria")}
+          title={t("previousTitle")}
           onClick={showPreviousSlide}
         >
           <ArrowLeft aria-hidden="true" />
         </button>
 
-        <div className="hero-dots" aria-label="Choose a hero slide">
+        <div className="hero-dots" aria-label={t("dotsAria")}>
           {slides.map((src, index) => (
             <button
               className={`hero-dot${index === activeIndex ? " is-active" : ""}`}
               type="button"
-              aria-label={`Show slide ${index + 1} of ${slides.length}`}
+              aria-label={t("showSlideAria", {index: index + 1, total: slides.length})}
               aria-current={index === activeIndex ? "true" : undefined}
-              title={`Slide ${index + 1}`}
+              title={t("slideTitle", {index: index + 1})}
               onClick={() => setActiveIndex(index)}
               key={src}
             />
@@ -139,8 +138,8 @@ export function HeroCarousel() {
         <button
           className="hero-arrow next"
           type="button"
-          aria-label="Show next slide"
-          title="Next slide"
+          aria-label={t("nextAria")}
+          title={t("nextTitle")}
           onClick={showNextSlide}
         >
           <ArrowRight aria-hidden="true" />
@@ -149,13 +148,13 @@ export function HeroCarousel() {
 
       <div className="hero-proof container">
         <span>
-          <b>20+</b> Years of Experience
+          <b>{t("proof.experienceValue")}</b> {t("proof.experienceLabel")}
         </span>
         <span>
-          <b>Timely</b> Project Support
+          <b>{t("proof.supportValue")}</b> {t("proof.supportLabel")}
         </span>
         <span>
-          <b>Professional</b> Service
+          <b>{t("proof.serviceValue")}</b> {t("proof.serviceLabel")}
         </span>
       </div>
     </section>

@@ -1,28 +1,54 @@
 import type { Metadata } from "next";
 import { CheckCircle2, HeartHandshake, Lightbulb, ShieldCheck } from "lucide-react";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Cta } from "@/components/cta";
+import { isLocale } from "@/i18n/config";
 
-export const metadata: Metadata = { title: "About SafeFun" };
 const factory = "/images/factory-exterior.webp";
 const cnc = "/images/factory-cnc.webp";
 
-export default function AboutPage() {
+type AboutPageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const t = await getTranslations({ locale, namespace: "about" });
+  return { title: t("metadataTitle") };
+}
+
+export default async function AboutPage({ params }: AboutPageProps) {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "about" });
+
   return <>
     <section className="about-hero container">
-      <div><span className="eyebrow">About SafeFun</span><h1>Let&rsquo;s have last-long fun with assuring safety</h1><p>SafeFun is a dedicated amusement equipment manufacturer based in Wenzhou, combining creativity with safety to bring joy and learning to children worldwide.</p></div>
-      <div className="about-image"><Image src={factory} alt="SafeFun manufacturing capability" fill priority sizes="50vw"/><span><b>20+</b> years of industry experience</span></div>
+      <div><span className="eyebrow">{t("hero.eyebrow")}</span><h1>{t("hero.title")}</h1><p>{t("hero.text")}</p></div>
+      <div className="about-image"><Image src={factory} alt={t("hero.imageAlt")} fill priority sizes="50vw"/><span><b>{t("hero.statValue")}</b> {t("hero.statLabel")}</span></div>
     </section>
     <section className="section story container">
-      <div><span className="eyebrow">Our story</span><h2>The key is to Care and Listen</h2></div>
-      <div><p className="lead">For over two decades, our team has learned what operators need and what keeps children coming back: inventive play, dependable quality and a partner who responds.</p><p>Our designs have been adopted by clients worldwide, valued for their innovation, durability and engaging play experiences. From concept to delivery, we build lasting partnerships through reliable service and genuine passion for what we create.</p></div>
+      <div><span className="eyebrow">{t("story.eyebrow")}</span><h2>{t("story.title")}</h2></div>
+      <div><p className="lead">{t("story.lead")}</p><p>{t("story.text")}</p></div>
     </section>
     <section className="section surface">
-      <div className="container"><div className="section-heading center"><span className="eyebrow">What guides us</span><h2>Our Main Tenets</h2></div><div className="values-grid"><article><Lightbulb/><h3>Stay Curious</h3><p>Fresh ideas grounded in how children explore, move and learn.</p></article><article><ShieldCheck/><h3>Always be Responsible</h3><p>Practical engineering and careful production for long-term use.</p></article><article><HeartHandshake/><h3>Be a Server</h3><p>We listen, care and communicate with clarity from start to finish.</p></article></div></div>
+      <div className="container"><div className="section-heading center"><span className="eyebrow">{t("values.eyebrow")}</span><h2>{t("values.title")}</h2></div><div className="values-grid"><article><Lightbulb/><h3>{t("values.curious.title")}</h3><p>{t("values.curious.text")}</p></article><article><ShieldCheck/><h3>{t("values.responsible.title")}</h3><p>{t("values.responsible.text")}</p></article><article><HeartHandshake/><h3>{t("values.service.title")}</h3><p>{t("values.service.text")}</p></article></div></div>
     </section>
     <section className="section factory-feature container">
-      <div><Image src={cnc} alt="Precision playground component manufacturing" fill sizes="50vw"/></div>
-      <div><span className="eyebrow">Manufacturing mindset</span><h2>Behind every joyful detail is serious craftsmanship.</h2><p>Good play equipment must perform day after day. Our team combines skilled fabrication, careful assembly and practical inspection to create systems ready for demanding commercial environments.</p><ul><li><CheckCircle2/>Factory-direct project coordination</li><li><CheckCircle2/>Custom colors, themes and layouts</li><li><CheckCircle2/>Clear export packing and documentation</li></ul></div>
+      <div><Image src={cnc} alt={t("factory.imageAlt")} fill sizes="50vw"/></div>
+      <div><span className="eyebrow">{t("factory.eyebrow")}</span><h2>{t("factory.title")}</h2><p>{t("factory.text")}</p><ul><li><CheckCircle2/>{t("factory.coordination")}</li><li><CheckCircle2/>{t("factory.customization")}</li><li><CheckCircle2/>{t("factory.export")}</li></ul></div>
     </section>
     <Cta/>
   </>;

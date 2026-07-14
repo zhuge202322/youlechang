@@ -1,34 +1,39 @@
+"use client";
+
 import { ArrowUpRight, LayoutTemplate } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { Solution } from "@/data/site";
+import { Link } from "@/i18n/navigation";
 
 type SolutionCardProps = {
   solution: Solution;
 };
 
 export function SolutionCard({ solution }: SolutionCardProps) {
+  const t = useTranslations("solutionCard");
+
   return (
     <Link
       className="product-card"
       href={`/solutions/${solution.slug}`}
-      aria-label={`Explore ${solution.name}`}
+      aria-label={t("exploreAria", {name: solution.name})}
     >
       <div className="product-image">
         <Image
           src={solution.image}
-          alt={`${solution.name} playground solution`}
+          alt={t("imageAlt", {name: solution.name})}
           fill
           quality={92}
           sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
         />
         <span className="safety-badge">
-          <LayoutTemplate aria-hidden="true" /> Tailored Solution
+          <LayoutTemplate aria-hidden="true" /> {t("badge")}
         </span>
       </div>
       <div className="product-copy">
         <span className="product-code">
-          {solution.code} / {solution.category}
+          {t("codeAndCategory", {code: solution.code, category: solution.category})}
         </span>
         <h3>{solution.name}</h3>
         <p>{solution.description}</p>

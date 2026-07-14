@@ -1,25 +1,32 @@
 import type { Metadata } from "next";
 import { ArrowLeft, CalendarDays, Clock3 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Cta } from "@/components/cta";
-import { articles, getArticleBySlug } from "@/data/blog";
+import { getArticles, getArticleBySlug } from "@/data/blog";
+import { isLocale } from "@/i18n/config";
+import { Link } from "@/i18n/navigation";
 
 type BlogArticlePageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
-  return articles.map(article => ({ slug: article.slug }));
+  return getArticles("en").map(article => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: BlogArticlePageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const t = await getTranslations({ locale, namespace: "article" });
+  const article = getArticleBySlug(slug, locale);
 
   if (!article) {
-    return { title: "Article not found" };
+    return { title: t("metadataNotFoundTitle") };
   }
 
   return {
@@ -35,29 +42,37 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
 }
 
 export default async function BlogArticlePage({ params }: BlogArticlePageProps) {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const { locale, slug } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "article" });
+  const article = getArticleBySlug(slug, locale);
 
   if (!article) {
     notFound();
   }
 
-  const publishedDate = new Intl.DateTimeFormat("en", {
+  const publishedDate = new Intl.DateTimeFormat(locale, {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   }).format(new Date(article.publishedAt));
 
   return <>
     <header className="article-header container">
-      <Link className="article-back" href="/blog"><ArrowLeft/>Back to Blog</Link>
+      <Link className="article-back" href="/blog"><ArrowLeft/>{t("backToBlog")}</Link>
       <div className="article-heading">
         <span className="eyebrow">{article.category}</span>
         <h1>{article.title}</h1>
         <p>{article.excerpt}</p>
         <div className="article-meta">
-          <span><CalendarDays/><time dateTime={article.publishedAt}>{publishedDate}</time></span>
-          <span><Clock3/>{article.readTime}</span>
+          <span><CalendarDays/><time dateTime={article.publishedAt}>{t("publishedDate", { date: publishedDate })}</time></span>
+          <span><Clock3/>{t("readTime", { readTime: article.readTime })}</span>
         </div>
       </div>
     </header>
