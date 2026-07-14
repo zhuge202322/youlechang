@@ -27,6 +27,17 @@ test("language selector exposes and navigates all configured locales", async () 
   assert.match(selector, /usePathname/);
   assert.match(selector, /useRouter/);
   assert.match(selector, /router\.replace/);
+  assert.doesNotMatch(selector, /role="menu"/);
+  assert.doesNotMatch(selector, /role="menuitem"/);
+  assert.match(selector, /role="group"/);
+});
+
+test("client provider receives only client translation namespaces", async () => {
+  const layout = await source("app/[locale]/layout.tsx");
+
+  assert.match(layout, /clientMessages/);
+  assert.match(layout, /messages=\{clientMessages\}/);
+  assert.doesNotMatch(layout, /messages=\{messages\}/);
 });
 
 test("all application links use locale-aware navigation", async () => {

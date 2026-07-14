@@ -3,7 +3,7 @@
 import { Check, ChevronDown, Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { locales, type Locale } from "@/i18n/config";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -14,6 +14,7 @@ export function LanguageSelector() {
   const searchParams = useSearchParams();
   const t = useTranslations("languageSelector");
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   function selectLocale(locale: Locale) {
     const query = searchParams.toString();
@@ -26,10 +27,10 @@ export function LanguageSelector() {
   return (
     <div className="language-selector">
       <button
+        ref={triggerRef}
         type="button"
         aria-label={t("selectAria")}
         aria-expanded={open}
-        aria-haspopup="menu"
         aria-controls="language-menu"
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
@@ -41,8 +42,14 @@ export function LanguageSelector() {
         <div
           id="language-menu"
           className="language-menu"
-          role="menu"
+          role="group"
           aria-label={t("chooseLanguage")}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              triggerRef.current?.focus();
+            }
+          }}
         >
           {locales.map((locale) => {
             const isActive = locale === activeLocale;
@@ -50,7 +57,6 @@ export function LanguageSelector() {
             return (
               <button
                 type="button"
-                role="menuitem"
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => selectLocale(locale)}
                 key={locale}

@@ -46,11 +46,23 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     getMessages({ locale }),
     getTranslations({ locale, namespace: "root" }),
   ]);
+  const clientMessages = {
+    root: messages.root,
+    header: messages.header,
+    languageSelector: messages.languageSelector,
+    heroCarousel: messages.heroCarousel,
+    faq: messages.faq,
+    inquiryForm: messages.inquiryForm,
+    productCatalog: messages.productCatalog,
+    productCard: messages.productCard,
+    productGallery: messages.productGallery,
+    solutionCard: messages.solutionCard,
+  };
 
   return (
     <html lang={locale}>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <a className="skip-link" href="#main-content">{t("skipToContent")}</a>
           <Header />
           <main id="main-content">{children}</main>
