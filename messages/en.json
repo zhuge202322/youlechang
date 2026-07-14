@@ -1,1 +1,445 @@
-{}
+{
+  "root": {
+    "metadata": {
+      "defaultTitle": "SafeFun | Indoor Playground Manufacturer",
+      "titleTemplate": "{title} | SafeFun",
+      "description": "SafeFun designs and manufactures safe, creative indoor playground equipment for commercial venues worldwide."
+    },
+    "skipToContent": "Skip to content",
+    "brandHomeAria": "SafeFun home",
+    "logoAlt": "SafeFun"
+  },
+  "common": {
+    "safetyFocused": "Safety focused",
+    "requestTailoredQuote": "Request a tailored quote",
+    "moreWaysToPlay": "More ways to play",
+    "technicalOverview": "Technical overview",
+    "checkDetails": "Check the details",
+    "loading": "Loading…",
+    "notFound": "The requested content could not be found.",
+    "specifications": {
+      "recommendedVenue": "Recommended venue",
+      "ageRange": "Age range",
+      "ageRangeValue": "3+ years",
+      "scale": "Scale",
+      "structure": "Structure",
+      "structureValue": "Solid frame with soft protective finishes",
+      "rawMaterials": "Raw materials",
+      "rawMaterialsValue": "Wood, plastic, silicone, fabric and metal",
+      "designService": "Design service",
+      "designServiceValue": "Custom layout and theme available",
+      "installation": "Installation",
+      "installationValue": "Drawings and remote guidance included"
+    }
+  },
+  "header": {
+    "navigationAria": "Main navigation",
+    "home": "Home",
+    "products": "Products",
+    "solutions": "Solutions",
+    "projects": "Projects",
+    "blog": "Blog",
+    "about": "About Us",
+    "startProject": "Start a Project",
+    "getQuote": "Get a Quote",
+    "toggleMenuAria": "Toggle menu"
+  },
+  "languageSelector": {
+    "selectAria": "Select language",
+    "chooseLanguage": "Choose a language",
+    "codes": {
+      "en": "EN",
+      "fr": "FR",
+      "es": "ES",
+      "ru": "RU"
+    },
+    "names": {
+      "en": "English",
+      "fr": "Français",
+      "es": "Español",
+      "ru": "Русский"
+    }
+  },
+  "footer": {
+    "description": "With an established factory and an experienced design team, SafeFun brings the playground you imagined to life.",
+    "exploreHeading": "Explore",
+    "solutionsHeading": "Solutions",
+    "contactHeading": "Contact",
+    "productsLink": "Products",
+    "solutionsLink": "Solutions",
+    "projectsLink": "Global Projects",
+    "blogLink": "Blog",
+    "aboutLink": "About SafeFun",
+    "addressShort": "Wenzhou, Zhejiang, China",
+    "copyright": "© {year} SafeFun Amusement Equipment. All rights reserved.",
+    "talkToUs": "Talk to us"
+  },
+  "heroCarousel": {
+    "ariaLabel": "Featured SafeFun playground projects",
+    "roleDescription": "carousel",
+    "pill": "We build what imagination allows",
+    "titleLineOne": "Enjoy Fun While",
+    "titleAccent": "Staying Safe",
+    "description": "We manufacture amusement equipment and design complete solutions for parties and parks. We make creative ideas come true.",
+    "exploreSolutions": "Explore Solutions",
+    "startProject": "Start Your Project",
+    "previousAria": "Show previous slide",
+    "previousTitle": "Previous slide",
+    "dotsAria": "Choose a hero slide",
+    "showSlideAria": "Show slide {index} of {total}",
+    "slideTitle": "Slide {index}",
+    "nextAria": "Show next slide",
+    "nextTitle": "Next slide",
+    "proof": {
+      "experienceValue": "20+",
+      "experienceLabel": "Years of experience",
+      "supportValue": "Timely",
+      "supportLabel": "Project support",
+      "serviceValue": "Professional",
+      "serviceLabel": "Service"
+    }
+  },
+  "home": {
+    "venues": {
+      "family": {
+        "title": "Family Entertainment",
+        "text": "Balanced play mixes for repeat family visits."
+      },
+      "retail": {
+        "title": "Malls & Retail",
+        "text": "Compact attractions that support longer dwell time."
+      },
+      "resorts": {
+        "title": "Resorts & Parks",
+        "text": "Destination play shaped around your guest experience."
+      },
+      "schools": {
+        "title": "Schools & Clubs",
+        "text": "Active, age-aware spaces for learning through movement."
+      }
+    },
+    "promise": {
+      "eyebrow": "What we can promise",
+      "title": "A Reliable Partner for Memorable Playgrounds",
+      "description": "With an established factory and an experienced design team, SafeFun listens carefully to what you need and turns it into a practical project direction.",
+      "service": {
+        "title": "Responsive Service",
+        "text": "Timely responses before and after the sale are one of our main strengths. We listen carefully and offer practical suggestions."
+      },
+      "pricing": {
+        "title": "Cost-effective Solutions",
+        "text": "Factory-direct pricing with no intermediary fees."
+      },
+      "quality": {
+        "title": "Durable Quality",
+        "text": "Sturdy materials and strict factory inspections support every order, backed by a practical warranty."
+      },
+      "design": {
+        "title": "Flexible Design",
+        "text": "Styles, sizes and functions can be customized to meet your expectations. We value your comments and feedback throughout the process."
+      },
+      "logistics": {
+        "title": "Comprehensive Logistics",
+        "text": "Door-to-door delivery is available, or we can coordinate with your preferred shipping agent."
+      }
+    },
+    "solutions": {
+      "eyebrow": "Theme Parks",
+      "title": "Complete playground solutions customized for different venues",
+      "text": "Tailored solutions combine playground systems for indoor and outdoor settings.",
+      "viewAll": "View all solutions"
+    },
+    "venueBand": {
+      "eyebrow": "Built for business",
+      "title": "Solutions shaped around how your venue operates"
+    },
+    "process": {
+      "imageAlt": "Completed SafeFun playground project",
+      "eyebrow": "From idea to reality",
+      "title": "One-stop service from concept to delivery",
+      "text": "We listen before we act. Turning your goals into the right project direction is our priority.",
+      "discover": {
+        "title": "Discover",
+        "text": "We learn about your space, market, budget and operating goals."
+      },
+      "design": {
+        "title": "Design",
+        "text": "Our team develops a tailored layout, theme and play flow."
+      },
+      "manufacture": {
+        "title": "Manufacture",
+        "text": "Experienced specialists fabricate and inspect each system."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "text": "We coordinate packing, shipping and installation guidance."
+      }
+    }
+  },
+  "about": {
+    "metadataTitle": "About SafeFun",
+    "hero": {
+      "eyebrow": "About SafeFun",
+      "title": "Long-lasting fun with safety at its core",
+      "text": "SafeFun is a dedicated amusement equipment manufacturer based in Wenzhou, combining creativity with safety to bring joy and learning to children worldwide.",
+      "imageAlt": "SafeFun manufacturing capability",
+      "statValue": "20+",
+      "statLabel": "Years of industry experience"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "The key is to care and listen",
+      "lead": "For over two decades, our team has learned what operators need and what keeps children coming back: inventive play, dependable quality and a partner who responds.",
+      "text": "Our designs have been adopted by clients worldwide and are valued for their innovation, durability and engaging play experiences. From concept to delivery, we build lasting partnerships through reliable service and genuine passion for what we create."
+    },
+    "values": {
+      "eyebrow": "What guides us",
+      "title": "Our main tenets",
+      "curious": {
+        "title": "Stay Curious",
+        "text": "Fresh ideas grounded in how children explore, move and learn."
+      },
+      "responsible": {
+        "title": "Always Be Responsible",
+        "text": "Practical engineering and careful production for long-term use."
+      },
+      "service": {
+        "title": "Be of Service",
+        "text": "We listen, care and communicate with clarity from start to finish."
+      }
+    },
+    "factory": {
+      "imageAlt": "Precision playground component manufacturing",
+      "eyebrow": "Manufacturing mindset",
+      "title": "Craftsmanship that supports daily commercial play",
+      "text": "Good play equipment must perform day after day. Our team combines skilled fabrication, careful assembly and practical inspection to create systems ready for demanding commercial environments.",
+      "coordination": "Factory-direct project coordination",
+      "customization": "Custom colors, themes and layouts",
+      "export": "Clear export packing and documentation"
+    }
+  },
+  "products": {
+    "metadata": {
+      "title": "Playground Products",
+      "description": "Explore SafeFun soft play, inflatable, sports, indoor, water and outdoor playground solutions."
+    },
+    "eyebrow": "Product catalog",
+    "title": "Play systems for different spaces, themes and activity goals",
+    "text": "We provide playground equipment that supports children's physical, social and imaginative development.",
+    "loading": "Loading products…"
+  },
+  "productCatalog": {
+    "allCategories": "All",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search by product name or code",
+    "clearSearchAria": "Clear search",
+    "filterByCategory": "Filter by category",
+    "results": "{count, plural, =0 {No systems found} one {# system found} other {# systems found}}",
+    "noResultsTitle": "No products found",
+    "noResultsText": "Try another keyword or category."
+  },
+  "productCard": {
+    "imageAlt": "{name}",
+    "badge": "Safety focused",
+    "openAria": "View {name} product details",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "productGallery": {
+    "imageAlt": "{name}, view {index}",
+    "badge": "Safety focused",
+    "showViewAria": "Show view {index} of {name}"
+  },
+  "productDetail": {
+    "metadataFallbackTitle": "Product",
+    "facts": {
+      "sku": "SKU",
+      "ageRange": "Age range",
+      "scale": "Scale"
+    },
+    "features": {
+      "materials": {
+        "title": "Thoughtful materials",
+        "text": "Durable, easy-to-clean materials are selected for busy commercial play environments."
+      },
+      "dailyPlay": {
+        "title": "Built for daily play",
+        "text": "Practical structures and protective elements support frequent, active use."
+      },
+      "combinations": {
+        "title": "Flexible combinations",
+        "text": "Sizes, colors and functions can be coordinated with your venue and audience."
+      },
+      "installation": {
+        "title": "Installation support",
+        "text": "Clear drawings, component labeling and practical guidance simplify assembly."
+      }
+    },
+    "highlightsTitle": "Product highlights",
+    "highlightsDescription": "{description} The final size, color and combination can be adjusted to fit your project.",
+    "customSize": "Custom size",
+    "flexibleStyle": "Flexible style",
+    "exportReady": "Export ready",
+    "standardEyebrow": "The SafeFun standard",
+    "standardTitle": "See how we manage the details that make play enjoyable",
+    "specificationsText": "Final specifications are confirmed after we review your venue and local requirements.",
+    "relatedEyebrow": "You may also like"
+  },
+  "solutions": {
+    "metadata": {
+      "title": "Customized Playground Solutions",
+      "description": "Explore tailored SafeFun playground solutions for indoor and outdoor venues."
+    },
+    "eyebrow": "Theme Parks",
+    "title": "Complete playground solutions customized for different venues",
+    "text": "Tailored solutions combine playground systems for indoor and outdoor settings."
+  },
+  "solutionCard": {
+    "exploreAria": "Explore {name}",
+    "imageAlt": "{name} playground solution",
+    "badge": "Tailored solution",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "solutionDetail": {
+    "metadataFallbackTitle": "Playground Solution",
+    "imageAlt": "{name} customized playground solution",
+    "facts": {
+      "solutionCode": "Solution",
+      "ageRange": "Age range",
+      "scale": "Scale"
+    },
+    "highlightsTitle": "Solution highlights",
+    "highlightsDescription": "{description} The layout, play activities and visual theme can be coordinated around your venue and commercial goals.",
+    "customLayout": "Custom layout",
+    "themeDesign": "Theme design",
+    "installationSupport": "Installation support",
+    "specificationsText": "Final specifications are confirmed after we review your venue, target audience and local requirements.",
+    "relatedEyebrow": "Explore other solutions"
+  },
+  "projects": {
+    "metadataTitle": "Global Playground Projects",
+    "eyebrow": "Successful Cases",
+    "title": "Playground projects bringing joy to communities worldwide",
+    "text": "Our playground equipment serves malls, resorts, schools, parks and other commercial venues.",
+    "experienceValue": "20+",
+    "experienceLabel": "Years of experience",
+    "supportValue": "Worldwide",
+    "supportLabel": "Project support",
+    "globeCity": "Wenzhou",
+    "globeLineOne": "Designed here.",
+    "globeLineTwo": "Enjoyed everywhere.",
+    "imageAlt": "SafeFun {type} project in {city}",
+    "areaLabel": "Area",
+    "serviceLabel": "Service",
+    "serviceValue": "Design & Supply",
+    "buildSimilar": "Build something similar"
+  },
+  "blog": {
+    "metadata": {
+      "title": "Playground Insights",
+      "description": "Practical ideas for planning, designing and operating memorable playgrounds."
+    },
+    "eyebrow": "SafeFun blog",
+    "title": "Ideas for better playgrounds",
+    "text": "Planning guidance, design inspiration and practical operating insights from our amusement equipment team.",
+    "readArticleAria": "Read {title}",
+    "readArticle": "Read article"
+  },
+  "article": {
+    "metadataNotFoundTitle": "Article not found",
+    "backToBlog": "Back to Blog",
+    "publishedDate": "Published {date}",
+    "readTime": "Reading time: {readTime}"
+  },
+  "inquiry": {
+    "metadataTitle": "Request a Playground Quote",
+    "heroEyebrow": "Let's build something joyful",
+    "heroTitle": "Tell us about your playground vision.",
+    "heroText": "Share the details and let's build a safe, memorable playground together.",
+    "briefAria": "Information that helps us prepare your proposal",
+    "briefEyebrow": "For a useful proposal",
+    "spaceTitle": "Space details",
+    "spaceText": "Floor plan, dimensions or available area",
+    "audienceTitle": "Audience & venue",
+    "audienceText": "Target ages and business format",
+    "directionTitle": "Project direction",
+    "directionText": "Opening goal, theme and budget range",
+    "contactEyebrow": "Direct communication",
+    "contactTitle": "Talk to us",
+    "contactText": "Questions before you begin? Reach our team directly.",
+    "emailLabel": "Email us",
+    "phoneLabel": "Call {name}",
+    "addressLabel": "SafeFun headquarters",
+    "nextEyebrow": "What happens next",
+    "nextReview": "We review your brief and clarify the project priorities.",
+    "nextDirection": "Our team develops the right layout and equipment direction.",
+    "nextProposal": "You receive a tailored proposal for discussion.",
+    "faqEyebrow": "Helpful answers",
+    "faqTitle": "Before we get started",
+    "faqText": "Every project is different, but these are the questions we hear most often."
+  },
+  "inquiryForm": {
+    "projectTypes": {
+      "indoor": "Indoor Playground",
+      "trampoline": "Trampoline Park",
+      "toddler": "Toddler Play",
+      "ninja": "Ninja Course"
+    },
+    "eyebrow": "Project inquiry",
+    "title": "Start with the essentials",
+    "requiredHint": "Fields marked * are required.",
+    "projectTypeLabel": "What would you like to build? *",
+    "nameLabel": "Your name *",
+    "namePlaceholder": "Full name",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Company name",
+    "emailLabel": "Work email *",
+    "emailPlaceholder": "name@company.com",
+    "phoneLabel": "Phone / WhatsApp",
+    "phonePlaceholder": "Country code + number",
+    "countryLabel": "Venue country *",
+    "countryPlaceholder": "e.g. Australia",
+    "areaLabel": "Approx. space",
+    "areaPlaceholder": "e.g. 500 m²",
+    "visionLabel": "Tell us about your vision *",
+    "visionPlaceholder": "Venue type, preferred theme, target opening date, budget range…",
+    "consent": "I agree that SafeFun may contact me about this inquiry.",
+    "submit": "Send Project Details",
+    "successTitle": "Thank you for reaching out.",
+    "successText": "Your project details are ready. Please also email them to {email} so our team can follow up.",
+    "sendAnother": "Send another inquiry"
+  },
+  "faq": {
+    "timeline": {
+      "question": "How long does a custom project take?",
+      "answer": "Timing depends on size, complexity and shipping destination. Once we understand your space and scope, we will provide a practical project schedule."
+    },
+    "customization": {
+      "question": "Can you customize the theme and layout?",
+      "answer": "Yes. Our team can adapt colors, play activities, graphics and the overall layout to your venue, audience and brand direction."
+    },
+    "delivery": {
+      "question": "Do you support international delivery?",
+      "answer": "Yes. We prepare export packing and documentation, coordinate shipping requirements and provide installation drawings and guidance."
+    }
+  },
+  "cta": {
+    "eyebrow": "You get what you want",
+    "title": "Ready to create a memorable playground?",
+    "description": "Share your space, vision and target age group. We'll respond with a complete design direction and quotation as soon as possible.",
+    "consultation": "Early project consultation",
+    "concept": "Custom concept direction",
+    "export": "Export coordination",
+    "button": "Plan My Playground"
+  },
+  "trustStrip": {
+    "ariaLabel": "SafeFun project capabilities",
+    "experienceValue": "20+ Years",
+    "experienceLabel": "Commercial playground experience",
+    "factoryValue": "Factory Direct",
+    "factoryLabel": "Design and manufacturing team",
+    "fitValue": "Made to Fit",
+    "fitLabel": "Custom layouts, colors and themes",
+    "supportValue": "Global Support",
+    "supportLabel": "Export packing and logistics"
+  }
+}
