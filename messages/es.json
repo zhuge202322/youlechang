@@ -1,1 +1,445 @@
-{}
+{
+  "root": {
+    "metadata": {
+      "defaultTitle": "SafeFun | Fabricante de parques infantiles interiores",
+      "titleTemplate": "{title} | SafeFun",
+      "description": "SafeFun diseña y fabrica equipamiento seguro y creativo para parques infantiles interiores en espacios comerciales de todo el mundo."
+    },
+    "skipToContent": "Saltar al contenido",
+    "brandHomeAria": "Inicio de SafeFun",
+    "logoAlt": "SafeFun"
+  },
+  "common": {
+    "safetyFocused": "Seguridad como prioridad",
+    "requestTailoredQuote": "Solicitar un presupuesto a medida",
+    "moreWaysToPlay": "Más formas de jugar",
+    "technicalOverview": "Resumen técnico",
+    "checkDetails": "Consultar los detalles",
+    "loading": "Cargando…",
+    "notFound": "No se ha encontrado el contenido solicitado.",
+    "specifications": {
+      "recommendedVenue": "Espacio recomendado",
+      "ageRange": "Rango de edad",
+      "ageRangeValue": "A partir de 3 años",
+      "scale": "Tamaño",
+      "structure": "Estructura",
+      "structureValue": "Bastidor sólido con acabados protectores blandos",
+      "rawMaterials": "Materias primas",
+      "rawMaterialsValue": "Madera, plástico, silicona, tela y metal",
+      "designService": "Servicio de diseño",
+      "designServiceValue": "Distribución y tema personalizados disponibles",
+      "installation": "Instalación",
+      "installationValue": "Incluye planos y orientación a distancia"
+    }
+  },
+  "header": {
+    "navigationAria": "Navegación principal",
+    "home": "Inicio",
+    "products": "Productos",
+    "solutions": "Soluciones",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "about": "Sobre nosotros",
+    "startProject": "Iniciar un proyecto",
+    "getQuote": "Solicitar presupuesto",
+    "toggleMenuAria": "Mostrar u ocultar el menú"
+  },
+  "languageSelector": {
+    "selectAria": "Seleccionar idioma",
+    "chooseLanguage": "Elegir un idioma",
+    "codes": {
+      "en": "EN",
+      "fr": "FR",
+      "es": "ES",
+      "ru": "RU"
+    },
+    "names": {
+      "en": "English",
+      "fr": "Français",
+      "es": "Español",
+      "ru": "Русский"
+    }
+  },
+  "footer": {
+    "description": "Con una fábrica consolidada y un equipo de diseño experimentado, SafeFun hace realidad el parque infantil que imagina.",
+    "exploreHeading": "Explorar",
+    "solutionsHeading": "Soluciones",
+    "contactHeading": "Contacto",
+    "productsLink": "Productos",
+    "solutionsLink": "Soluciones",
+    "projectsLink": "Proyectos internacionales",
+    "blogLink": "Blog",
+    "aboutLink": "Sobre SafeFun",
+    "addressShort": "Wenzhou, Zhejiang, China",
+    "copyright": "© {year} SafeFun Amusement Equipment. Todos los derechos reservados.",
+    "talkToUs": "Hable con nosotros"
+  },
+  "heroCarousel": {
+    "ariaLabel": "Proyectos de parques infantiles destacados de SafeFun",
+    "roleDescription": "carrusel",
+    "pill": "Construimos todo lo que permite la imaginación",
+    "titleLineOne": "Disfrute de la diversión",
+    "titleAccent": "con seguridad",
+    "description": "Fabricamos equipamiento de ocio y diseñamos soluciones completas para fiestas y parques. Convertimos las ideas creativas en realidad.",
+    "exploreSolutions": "Explorar soluciones",
+    "startProject": "Iniciar su proyecto",
+    "previousAria": "Mostrar la diapositiva anterior",
+    "previousTitle": "Diapositiva anterior",
+    "dotsAria": "Elegir una diapositiva principal",
+    "showSlideAria": "Mostrar la diapositiva {index} de {total}",
+    "slideTitle": "Diapositiva {index}",
+    "nextAria": "Mostrar la diapositiva siguiente",
+    "nextTitle": "Diapositiva siguiente",
+    "proof": {
+      "experienceValue": "20+",
+      "experienceLabel": "Años de experiencia",
+      "supportValue": "Ágil",
+      "supportLabel": "Apoyo al proyecto",
+      "serviceValue": "Profesional",
+      "serviceLabel": "Servicio"
+    }
+  },
+  "home": {
+    "venues": {
+      "family": {
+        "title": "Entretenimiento familiar",
+        "text": "Combinaciones de juego equilibradas para que las familias vuelvan."
+      },
+      "retail": {
+        "title": "Centros comerciales y comercios",
+        "text": "Atracciones compactas que prolongan el tiempo de permanencia."
+      },
+      "resorts": {
+        "title": "Complejos turísticos y parques",
+        "text": "Juegos de destino diseñados en torno a la experiencia de sus visitantes."
+      },
+      "schools": {
+        "title": "Escuelas y clubes",
+        "text": "Espacios activos, adaptados a cada edad, para aprender mediante el movimiento."
+      }
+    },
+    "promise": {
+      "eyebrow": "Lo que podemos prometer",
+      "title": "Un socio fiable para parques infantiles memorables",
+      "description": "Con una fábrica consolidada y un equipo de diseño experimentado, SafeFun escucha atentamente sus necesidades y las convierte en una dirección de proyecto práctica.",
+      "service": {
+        "title": "Servicio atento",
+        "text": "Las respuestas ágiles antes y después de la venta son una de nuestras principales fortalezas. Escuchamos con atención y ofrecemos sugerencias prácticas."
+      },
+      "pricing": {
+        "title": "Soluciones rentables",
+        "text": "Precios directos de fábrica, sin comisiones de intermediarios."
+      },
+      "quality": {
+        "title": "Calidad duradera",
+        "text": "Materiales resistentes e inspecciones rigurosas en fábrica respaldan cada pedido, con una garantía práctica."
+      },
+      "design": {
+        "title": "Diseño flexible",
+        "text": "Los estilos, tamaños y funciones se pueden personalizar para cumplir sus expectativas. Valoramos sus comentarios durante todo el proceso."
+      },
+      "logistics": {
+        "title": "Logística integral",
+        "text": "Ofrecemos entrega puerta a puerta o coordinamos el envío con el agente que usted prefiera."
+      }
+    },
+    "solutions": {
+      "eyebrow": "Parques temáticos",
+      "title": "Soluciones completas de parques infantiles adaptadas a cada espacio",
+      "text": "Las soluciones a medida combinan sistemas de juego para entornos interiores y exteriores.",
+      "viewAll": "Ver todas las soluciones"
+    },
+    "venueBand": {
+      "eyebrow": "Diseñado para su negocio",
+      "title": "Soluciones adaptadas a la forma en que funciona su espacio"
+    },
+    "process": {
+      "imageAlt": "Proyecto de parque infantil SafeFun terminado",
+      "eyebrow": "De la idea a la realidad",
+      "title": "Servicio integral desde el concepto hasta la entrega",
+      "text": "Escuchamos antes de actuar. Convertir sus objetivos en la dirección de proyecto adecuada es nuestra prioridad.",
+      "discover": {
+        "title": "Descubrir",
+        "text": "Conocemos su espacio, mercado, presupuesto y objetivos operativos."
+      },
+      "design": {
+        "title": "Diseñar",
+        "text": "Nuestro equipo desarrolla una distribución, un tema y un recorrido de juego a medida."
+      },
+      "manufacture": {
+        "title": "Fabricar",
+        "text": "Especialistas experimentados fabrican e inspeccionan cada sistema."
+      },
+      "deliver": {
+        "title": "Entregar",
+        "text": "Coordinamos el embalaje, el envío y la orientación para la instalación."
+      }
+    }
+  },
+  "about": {
+    "metadataTitle": "Sobre SafeFun",
+    "hero": {
+      "eyebrow": "Sobre SafeFun",
+      "title": "Diversión duradera con la seguridad en el centro",
+      "text": "SafeFun es un fabricante especializado de equipamiento de ocio con sede en Wenzhou. Combinamos creatividad y seguridad para llevar alegría y aprendizaje a niños de todo el mundo.",
+      "imageAlt": "Capacidad de fabricación de SafeFun",
+      "statValue": "20+",
+      "statLabel": "Años de experiencia en el sector"
+    },
+    "story": {
+      "eyebrow": "Nuestra historia",
+      "title": "La clave es cuidar y escuchar",
+      "lead": "Durante más de dos décadas, nuestro equipo ha aprendido qué necesitan los operadores y qué hace que los niños vuelvan: juego ingenioso, calidad fiable y un socio que responde.",
+      "text": "Nuestros diseños han sido elegidos por clientes de todo el mundo, que valoran su innovación, durabilidad y capacidad para crear experiencias de juego atractivas. Del concepto a la entrega, construimos relaciones duraderas con un servicio fiable y una pasión auténtica por lo que creamos."
+    },
+    "values": {
+      "eyebrow": "Lo que nos guía",
+      "title": "Nuestros principios",
+      "curious": {
+        "title": "Mantener la curiosidad",
+        "text": "Ideas nuevas basadas en cómo los niños exploran, se mueven y aprenden."
+      },
+      "responsible": {
+        "title": "Ser siempre responsables",
+        "text": "Ingeniería práctica y fabricación cuidadosa para un uso prolongado."
+      },
+      "service": {
+        "title": "Estar al servicio",
+        "text": "Escuchamos, nos implicamos y comunicamos con claridad de principio a fin."
+      }
+    },
+    "factory": {
+      "imageAlt": "Fabricación precisa de componentes para parques infantiles",
+      "eyebrow": "Mentalidad de fabricación",
+      "title": "Artesanía que sostiene el juego comercial diario",
+      "text": "Un buen equipo de juego debe rendir día tras día. Nuestro equipo combina fabricación experta, montaje cuidadoso e inspecciones prácticas para crear sistemas preparados para entornos comerciales exigentes.",
+      "coordination": "Coordinación de proyectos directa de fábrica",
+      "customization": "Colores, temas y distribuciones personalizados",
+      "export": "Embalaje y documentación de exportación claros"
+    }
+  },
+  "products": {
+    "metadata": {
+      "title": "Productos para parques infantiles",
+      "description": "Descubra las soluciones de juego blando, inflables, deportivas, interiores, acuáticas y exteriores de SafeFun."
+    },
+    "eyebrow": "Catálogo de productos",
+    "title": "Sistemas de juego para distintos espacios, temas y objetivos de actividad",
+    "text": "Ofrecemos equipamiento para parques infantiles que favorece el desarrollo físico, social e imaginativo de los niños.",
+    "loading": "Cargando productos…"
+  },
+  "productCatalog": {
+    "allCategories": "Todas",
+    "searchLabel": "Buscar productos",
+    "searchPlaceholder": "Buscar por nombre o código de producto",
+    "clearSearchAria": "Borrar búsqueda",
+    "filterByCategory": "Filtrar por categoría",
+    "results": "{count, plural, =0 {No se encontraron sistemas} one {Se encontró # sistema} other {Se encontraron # sistemas}}",
+    "noResultsTitle": "No se encontraron productos",
+    "noResultsText": "Pruebe con otra palabra clave o categoría."
+  },
+  "productCard": {
+    "imageAlt": "{name}",
+    "badge": "Seguridad como prioridad",
+    "openAria": "Ver los detalles del producto {name}",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "productGallery": {
+    "imageAlt": "{name}, vista {index}",
+    "badge": "Seguridad como prioridad",
+    "showViewAria": "Mostrar la vista {index} de {name}"
+  },
+  "productDetail": {
+    "metadataFallbackTitle": "Producto",
+    "facts": {
+      "sku": "SKU",
+      "ageRange": "Rango de edad",
+      "scale": "Tamaño"
+    },
+    "features": {
+      "materials": {
+        "title": "Materiales bien elegidos",
+        "text": "Seleccionamos materiales duraderos y fáciles de limpiar para espacios de juego comerciales con mucha actividad."
+      },
+      "dailyPlay": {
+        "title": "Preparado para el juego diario",
+        "text": "Las estructuras prácticas y los elementos protectores soportan un uso frecuente y activo."
+      },
+      "combinations": {
+        "title": "Combinaciones flexibles",
+        "text": "Los tamaños, colores y funciones se pueden coordinar con su espacio y su público."
+      },
+      "installation": {
+        "title": "Apoyo para la instalación",
+        "text": "Los planos claros, el etiquetado de componentes y la orientación práctica simplifican el montaje."
+      }
+    },
+    "highlightsTitle": "Aspectos destacados del producto",
+    "highlightsDescription": "{description} El tamaño, el color y la combinación finales se pueden ajustar para adaptarse a su proyecto.",
+    "customSize": "Tamaño personalizado",
+    "flexibleStyle": "Estilo flexible",
+    "exportReady": "Listo para exportar",
+    "standardEyebrow": "El estándar de SafeFun",
+    "standardTitle": "Descubra cómo cuidamos los detalles que hacen agradable el juego",
+    "specificationsText": "Las especificaciones finales se confirman después de revisar su espacio y los requisitos locales.",
+    "relatedEyebrow": "También puede interesarle"
+  },
+  "solutions": {
+    "metadata": {
+      "title": "Soluciones personalizadas para parques infantiles",
+      "description": "Descubra las soluciones de parques infantiles de SafeFun adaptadas a espacios interiores y exteriores."
+    },
+    "eyebrow": "Parques temáticos",
+    "title": "Soluciones completas de parques infantiles adaptadas a cada espacio",
+    "text": "Las soluciones a medida combinan sistemas de juego para entornos interiores y exteriores."
+  },
+  "solutionCard": {
+    "exploreAria": "Explorar {name}",
+    "imageAlt": "Solución de parque infantil {name}",
+    "badge": "Solución a medida",
+    "codeAndCategory": "{code} · {category}"
+  },
+  "solutionDetail": {
+    "metadataFallbackTitle": "Solución para parque infantil",
+    "imageAlt": "Solución personalizada de parque infantil {name}",
+    "facts": {
+      "solutionCode": "Solución",
+      "ageRange": "Rango de edad",
+      "scale": "Tamaño"
+    },
+    "highlightsTitle": "Aspectos destacados de la solución",
+    "highlightsDescription": "{description} La distribución, las actividades de juego y el tema visual se pueden coordinar en torno a su espacio y sus objetivos comerciales.",
+    "customLayout": "Distribución personalizada",
+    "themeDesign": "Diseño temático",
+    "installationSupport": "Apoyo para la instalación",
+    "specificationsText": "Las especificaciones finales se confirman después de revisar su espacio, público objetivo y requisitos locales.",
+    "relatedEyebrow": "Explore otras soluciones"
+  },
+  "projects": {
+    "metadataTitle": "Proyectos internacionales de parques infantiles",
+    "eyebrow": "Casos de éxito",
+    "title": "Proyectos de parques infantiles que llevan alegría a comunidades de todo el mundo",
+    "text": "Nuestro equipamiento para parques infantiles se utiliza en centros comerciales, complejos turísticos, escuelas, parques y otros espacios comerciales.",
+    "experienceValue": "20+",
+    "experienceLabel": "Años de experiencia",
+    "supportValue": "En todo el mundo",
+    "supportLabel": "Apoyo al proyecto",
+    "globeCity": "Wenzhou",
+    "globeLineOne": "Diseñado aquí.",
+    "globeLineTwo": "Disfrutado en todas partes.",
+    "imageAlt": "Proyecto de {type} de SafeFun en {city}",
+    "areaLabel": "Superficie",
+    "serviceLabel": "Servicio",
+    "serviceValue": "Diseño y suministro",
+    "buildSimilar": "Construir algo similar"
+  },
+  "blog": {
+    "metadata": {
+      "title": "Ideas para parques infantiles",
+      "description": "Ideas prácticas para planificar, diseñar y gestionar parques infantiles memorables."
+    },
+    "eyebrow": "Blog de SafeFun",
+    "title": "Ideas para mejores parques infantiles",
+    "text": "Orientación para la planificación, inspiración de diseño y consejos prácticos de operación de nuestro equipo de equipamiento de ocio.",
+    "readArticleAria": "Leer {title}",
+    "readArticle": "Leer el artículo"
+  },
+  "article": {
+    "metadataNotFoundTitle": "Artículo no encontrado",
+    "backToBlog": "Volver al blog",
+    "publishedDate": "Publicado el {date}",
+    "readTime": "Tiempo de lectura: {readTime}"
+  },
+  "inquiry": {
+    "metadataTitle": "Solicitar presupuesto para un parque infantil",
+    "heroEyebrow": "Construyamos algo alegre",
+    "heroTitle": "Cuéntenos su visión para el parque infantil.",
+    "heroText": "Comparta los detalles y construyamos juntos un parque infantil seguro y memorable.",
+    "briefAria": "Información que nos ayuda a preparar su propuesta",
+    "briefEyebrow": "Para una propuesta útil",
+    "spaceTitle": "Detalles del espacio",
+    "spaceText": "Plano, dimensiones o superficie disponible",
+    "audienceTitle": "Público y espacio",
+    "audienceText": "Edades objetivo y formato del negocio",
+    "directionTitle": "Dirección del proyecto",
+    "directionText": "Objetivo de apertura, tema e intervalo presupuestario",
+    "contactEyebrow": "Comunicación directa",
+    "contactTitle": "Hable con nosotros",
+    "contactText": "¿Tiene preguntas antes de empezar? Póngase directamente en contacto con nuestro equipo.",
+    "emailLabel": "Escríbanos",
+    "phoneLabel": "Llamar a {name}",
+    "addressLabel": "Sede de SafeFun",
+    "nextEyebrow": "Qué sucede después",
+    "nextReview": "Revisamos su información y aclaramos las prioridades del proyecto.",
+    "nextDirection": "Nuestro equipo desarrolla la distribución y la dirección de equipamiento adecuadas.",
+    "nextProposal": "Recibirá una propuesta a medida para analizarla.",
+    "faqEyebrow": "Respuestas útiles",
+    "faqTitle": "Antes de empezar",
+    "faqText": "Cada proyecto es diferente, pero estas son las preguntas que recibimos con más frecuencia."
+  },
+  "inquiryForm": {
+    "projectTypes": {
+      "indoor": "Parque infantil interior",
+      "trampoline": "Parque de trampolines",
+      "toddler": "Juegos para niños pequeños",
+      "ninja": "Circuito ninja"
+    },
+    "eyebrow": "Consulta sobre el proyecto",
+    "title": "Empiece por lo esencial",
+    "requiredHint": "Los campos marcados con * son obligatorios.",
+    "projectTypeLabel": "¿Qué le gustaría construir? *",
+    "nameLabel": "Su nombre *",
+    "namePlaceholder": "Nombre completo",
+    "companyLabel": "Empresa",
+    "companyPlaceholder": "Nombre de la empresa",
+    "emailLabel": "Correo de trabajo *",
+    "emailPlaceholder": "nombre@empresa.com",
+    "phoneLabel": "Teléfono / WhatsApp",
+    "phonePlaceholder": "Prefijo del país + número",
+    "countryLabel": "País del espacio *",
+    "countryPlaceholder": "p. ej., Australia",
+    "areaLabel": "Superficie aproximada",
+    "areaPlaceholder": "p. ej., 500 m²",
+    "visionLabel": "Cuéntenos su visión *",
+    "visionPlaceholder": "Tipo de espacio, tema preferido, fecha de apertura prevista, intervalo presupuestario…",
+    "consent": "Acepto que SafeFun se ponga en contacto conmigo sobre esta consulta.",
+    "submit": "Enviar los datos del proyecto",
+    "successTitle": "Gracias por ponerse en contacto.",
+    "successText": "Los datos de su proyecto están listos. Envíelos también por correo a {email} para que nuestro equipo pueda hacer seguimiento.",
+    "sendAnother": "Enviar otra consulta"
+  },
+  "faq": {
+    "timeline": {
+      "question": "¿Cuánto tarda un proyecto personalizado?",
+      "answer": "El plazo depende del tamaño, la complejidad y el destino del envío. Cuando conozcamos su espacio y el alcance, le proporcionaremos un calendario práctico del proyecto."
+    },
+    "customization": {
+      "question": "¿Pueden personalizar el tema y la distribución?",
+      "answer": "Sí. Nuestro equipo puede adaptar los colores, las actividades de juego, los gráficos y la distribución general a su espacio, público y dirección de marca."
+    },
+    "delivery": {
+      "question": "¿Ofrecen entregas internacionales?",
+      "answer": "Sí. Preparamos el embalaje y la documentación de exportación, coordinamos los requisitos de transporte y proporcionamos planos y orientación para la instalación."
+    }
+  },
+  "cta": {
+    "eyebrow": "Obtenga lo que desea",
+    "title": "¿Listo para crear un parque infantil memorable?",
+    "description": "Comparta su espacio, su visión y el grupo de edad objetivo. Responderemos lo antes posible con una dirección de diseño y un presupuesto completos.",
+    "consultation": "Consulta inicial del proyecto",
+    "concept": "Dirección conceptual personalizada",
+    "export": "Coordinación de exportación",
+    "button": "Planificar mi parque infantil"
+  },
+  "trustStrip": {
+    "ariaLabel": "Capacidades de SafeFun para proyectos",
+    "experienceValue": "20+ años",
+    "experienceLabel": "Experiencia en parques infantiles comerciales",
+    "factoryValue": "Directo de fábrica",
+    "factoryLabel": "Equipo de diseño y fabricación",
+    "fitValue": "Hecho a medida",
+    "fitLabel": "Distribuciones, colores y temas personalizados",
+    "supportValue": "Apoyo internacional",
+    "supportLabel": "Embalaje y logística de exportación"
+  }
+}
