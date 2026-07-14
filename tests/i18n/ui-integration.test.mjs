@@ -32,6 +32,14 @@ test("language selector exposes and navigates all configured locales", async () 
   assert.match(selector, /role="group"/);
 });
 
+test("language menu separates default, hover, and active states", async () => {
+  const css = await source("app/globals.css");
+
+  assert.match(css, /\.language-menu button\{[^}]*background:transparent/);
+  assert.match(css, /\.language-menu button:hover,\.language-menu button:focus-visible\{[^}]*background:var\(--blue-soft\)/);
+  assert.match(css, /\.language-menu button\[aria-current="true"\]\{[^}]*background:#e3f3fa/);
+});
+
 test("client provider receives only client translation namespaces", async () => {
   const layout = await source("app/[locale]/layout.tsx");
 
