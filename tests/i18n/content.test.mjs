@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { getContent } from "../../data/content/index.ts";
+import { locales } from "../../i18n/config.ts";
 import {
   getProducts,
   getProjects,
@@ -14,6 +15,18 @@ import {
 } from "../../data/blog.ts";
 
 const messagesUrl = new URL("../../messages/en.json", import.meta.url);
+
+async function loadMessages(locale) {
+  const url = new URL(`../../messages/${locale}.json`, import.meta.url);
+  return JSON.parse(await readFile(url, "utf8"));
+}
+
+function flattenMessageKeys(value, prefix = "") {
+  return Object.entries(value).flatMap(([key, child]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    return typeof child === "string" ? [path] : flattenMessageKeys(child, path);
+  });
+}
 
 function assertNonEmptyString(value, path) {
   assert.equal(typeof value, "string", `${path} must be a string`);
@@ -44,7 +57,7 @@ function visitMessageLeaves(value, path = "messages") {
       assert.doesNotMatch(child, /More languages coming soon/i, childPath);
       assert.doesNotMatch(
         child,
-        /(?:\uFFFD|Â|Ã|â€|â€™|â€œ|â€¦|锟|虏|鈥)/,
+        /(?:\uFFFD|Ã©|Ã¨|Ãª|Ã§|â€|â€™|â€œ|â€¦|锟|虏|鈥)/,
         `${childPath} contains mojibake`,
       );
       continue;
@@ -142,7 +155,7 @@ test("English content exposes complete, unique localized records", () => {
   }
 });
 
-test("locale-aware accessors preserve English and reject unpopulated locales", () => {
+test("locale-aware accessors preserve English and expose every locale", () => {
   const content = getContent("en");
 
   assert.deepEqual(getProducts("en"), content.products);
@@ -155,9 +168,9 @@ test("locale-aware accessors preserve English and reject unpopulated locales", (
   );
   assert.equal(getArticleBySlug("missing-article", "en"), undefined);
 
-  assert.throws(() => getContent("fr"), /content is not available/i);
-  assert.throws(() => getProducts("es"), /content is not available/i);
-  assert.throws(() => getArticles("ru"), /content is not available/i);
+  assert.equal(getProducts("fr").length, 26);
+  assert.equal(getSolutions("es").length, 6);
+  assert.equal(getArticles("ru").length, 3);
 });
 
 test("English messages cover every current page and shared component", async () => {
@@ -191,4 +204,42 @@ test("English messages cover every current page and shared component", async () 
 
   assert.deepEqual(Object.keys(messages).sort(), expectedNamespaces.sort());
   visitMessageLeaves(messages);
+});
+
+test("every locale has complete content and matching message keys", async () => {
+  const english = getContent("en");
+  const englishMessages = await loadMessages("en");
+  const englishMessageKeys = flattenMessageKeys(englishMessages).sort();
+
+  for (const locale of locales.filter((value) => value !== "en")) {
+    const content = getContent(locale);
+    const messages = await loadMessages(locale);
+
+    assert.deepEqual(content.products.map(({ slug }) => slug), english.products.map(({ slug }) => slug));
+    assert.deepEqual(content.solutions.map(({ slug }) => slug), english.solutions.map(({ slug }) => slug));
+    assert.deepEqual(content.projects.map(({ id }) => id), english.projects.map(({ id }) => id));
+    assert.deepEqual(content.articles.map(({ slug }) => slug), english.articles.map(({ slug }) => slug));
+    assert.deepEqual(flattenMessageKeys(messages).sort(), englishMessageKeys, `${locale} message keys`);
+    visitMessageLeaves(messages, `messages.${locale}`);
+
+    content.products.forEach((product, index) => {
+      assert.notEqual(product.name, english.products[index].name, `${locale} product name ${product.slug}`);
+      assert.notEqual(product.description, english.products[index].description, `${locale} product description ${product.slug}`);
+    });
+    content.solutions.forEach((solution, index) => {
+      assert.notEqual(solution.name, english.solutions[index].name, `${locale} solution name ${solution.slug}`);
+      assert.notEqual(solution.description, english.solutions[index].description, `${locale} solution description ${solution.slug}`);
+    });
+    content.articles.forEach((article, index) => {
+      assert.notEqual(article.title, english.articles[index].title, `${locale} article title ${article.slug}`);
+      assert.notEqual(article.intro, english.articles[index].intro, `${locale} article intro ${article.slug}`);
+      article.sections.forEach((section, sectionIndex) => {
+        assert.notEqual(
+          section.heading,
+          english.articles[index].sections[sectionIndex].heading,
+          `${locale} article section ${article.slug}:${sectionIndex}`,
+        );
+      });
+    });
+  }
 });

@@ -7,6 +7,9 @@ import {
   solutionRecords,
 } from "../records.ts";
 import { englishContent } from "./en.ts";
+import { spanishContent } from "./es.ts";
+import { frenchContent } from "./fr.ts";
+import { russianContent } from "./ru.ts";
 import type { LocalizedContent, ResolvedContent } from "./types.ts";
 
 type ContentSource = LocalizedContent<
@@ -42,18 +45,15 @@ function resolveContent(content: ContentSource): ResolvedContent {
   };
 }
 
-const contentByLocale: Partial<Record<Locale, ResolvedContent>> = {
+const contentByLocale: Record<Locale, ResolvedContent> = {
   en: resolveContent(englishContent),
+  fr: resolveContent(frenchContent),
+  es: resolveContent(spanishContent),
+  ru: resolveContent(russianContent),
 };
 
 export function getContent(locale: Locale): ResolvedContent {
-  const content = contentByLocale[locale];
-
-  if (!content) {
-    throw new Error(`Content is not available for locale "${locale}".`);
-  }
-
-  return content;
+  return contentByLocale[locale];
 }
 
 export type {
