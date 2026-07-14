@@ -32,4 +32,6 @@ test("does not double-prefix an already localized path", () => {
   const localized = localizePath("/products", "fr");
 
   assert.equal(localizePath(localized, "fr"), "/fr/products");
+  assert.equal(localizePath("/fr/products", "es"), "/es/products");
+  assert.equal(localizePath("/fr/products", "en"), "/products");
 });
