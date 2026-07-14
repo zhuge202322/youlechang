@@ -3,7 +3,6 @@ import { ArrowRight, Clock3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Cta } from "@/components/cta";
-import { TrustStrip } from "@/components/trust-strip";
 import { articles } from "@/data/blog";
 
 export const metadata: Metadata = {
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return <>
     <section className="page-hero compact container"><span className="eyebrow">SafeFun blog</span><h1>Ideas for better wonder parks</h1><p>Planning guidance, design inspiration and practical operating insights from our amusement equipment team.</p></section>
-    <TrustStrip/>
     <section className="blog-section container">
       <div className="blog-grid">
         {articles.map(article => (
